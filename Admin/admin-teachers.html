@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Teacher Management | IIST LMP</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    
+    <header class="admin-teacher-header">
+        <h1>IIST Learning Management Mini Portal</h1>
+        <p>Admin Panel — Teacher Management</p>
+        <nav class="admin-teacher-nav" aria-label="Admin navigation">
+            <a href="index.html">Home</a>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-students.html">Students</a>
+            <a href="admin-teachers.html" aria-current="page">Teachers</a>
+            <a href="admin-login.html">Admin Login</a>
+        </nav>
+    </header>
+ 
+    <main class="admin-teacher-main">
+        <section class="admin-teacher-panel">
+            <h2>Teacher Registration</h2>
+            <p>Sample form for HTML/CSS practice only.</p>
+            <form class="admin-teacher-form">
+                <label>Teacher Name</label>
+                <input type="text" id="teacherName" name="teacherName"
+                        placeholder="Enter teacher name">
+ 
+                <label >Mobile Number</label>
+                <input type="tel" id="teacherMobile" name="teacherMobile"
+                       pattern="01[0-9]{9}"
+                       placeholder="01XXXXXXXXX">
+ 
+                <label>Email Address</label>
+                <input type="email" id="teacherEmail" name="teacherEmail"
+                        placeholder="teacher@example.com">
+ 
+                <label>Expertise</label>
+                <select id="teacherExpertise" name="teacherExpertise">
+                    <option value="">Select Expertise</option>
+                    <option>Web Development</option>
+                    <option>Digital Marketing</option>
+                    <option>Graphic Design</option>
+                </select>
+ 
+                <button type="button">Add Teacher (Demo)</button>
+            </form>
+        </section>
+ 
+        <section class="admin-teacher-panel">
+            <h2>Teacher List (Sample Data)</h2>
+            <div class="admin-teacher-table-wrap">
+                <table class="admin-teacher-table">
+                        <tr>
+                            <th>SL</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Expertise</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                        <tr>
+                            <td>1</td>
+                            <td>Teacher A</td>
+                            <td>teacher.a@example.com</td>
+                            <td>Web Development</td>
+                            <td>Approved</td>
+                            <td>
+                                <button type="button">View</button>
+                                <button type="button">Edit</button>
+                                <button type="button">Reject</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td><td>Teacher B</td>
+                            <td>teacher.b@example.com</td>
+                            <td>Graphic Design</td><td>Pending</td>
+                            <td>
+                                <button type="button">View</button>
+                                <button type="button">Approve</button>
+                                <button type="button">Delete</button>
+                            </td>
+                        </tr>
+                </table>
+            </div>
+            <p class="admin-teacher-note">
+                Actions are visual only; no data is changed.
+            </p>
+        </section>
+    </main>
+    
+</body>
+</html>

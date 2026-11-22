@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Student Management | IIST LMP</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    
+    <header class="admin-students-header">
+        <h1>IIST Learning Management Mini Portal</h1>
+        <p>Admin Panel - Student Management</p>
+        <nav class="admin-students-nav">
+            <a href="index.html">Home</a> |
+            <a href="admin-dashboard.html">Admin Dashboard</a> |
+            <a href="admin-students.html">Students</a>
+        </nav>
+    </header>
+
+    <main class="admin-students-main">
+        <section class="admin-students-panel">
+            <h2>Student Management</h2>
+            <p>Search and review student information.</p>
+
+            
+            <form class="admin-students-form">
+                <label>Search Student</label>
+                <input type="search" id="studentSearch"
+                       name="studentSearch"
+                       placeholder="Name, mobile or email">
+                <button type="button">Search</button>
+            </form>
+        
+            <div class="admin-students-table-wrap">
+                <table class="admin-students-table">
+                        <tr>
+                            <th>SL</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Rahim Ahmed</td>
+                            <td>01700000001</td>
+                            <td>rahim@example.com</td>
+                            <td>Web Development L3</td>
+                            <td>Pending</td>
+                            <td class="admin-students-actions">
+                                <button type="button">View</button>
+                                <button type="button">Edit</button>
+                                <button type="button">Approve</button>
+                                <button type="button">Reject</button>
+                                <button type="button">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Karim Hasan</td>
+                            <td>01800000002</td>
+                            <td>karim@example.com</td>
+                            <td>Graphic Design L3</td>
+                            <td>Approved</td>
+                            <td class="admin-students-actions">
+                                <button type="button">View</button>
+                                <button type="button">Edit</button>
+                                <button type="button">Approve</button>
+                                <button type="button">Reject</button>
+                                <button type="button">Delete</button>
+                            </td>
+                        </tr>
+                </table>
+            </div>
+            <p class="admin-students-note">
+                Demo only: buttons and search are not functional yet.
+            </p>
+        </section>
+    </main>
+    <footer class="admin-students-footer">
+        <p>&copy; 2026 IIST LMP</p>
+    </footer>
+</body>
+</html>

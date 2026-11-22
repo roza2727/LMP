@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Teacher-Course Assignment | IIST LMP</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header>
+        <h1>IIST Learning Management Mini Portal</h1>
+        <p>Admin Teacher-Course Assignment</p>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="admin-dashboard.html">Dashboard</a> |
+            <a href="admin-students.html">Students</a> |
+            <a href="admin-teachers.html">Teachers</a> |
+            <a href="admin-courses.html">Courses</a> |
+            <a href="admin-assign.html">Assign Teacher</a>
+        </nav>
+    </header>
+ 
+    <main class="assign-page">
+        <h2>Assign Teacher to Course</h2>
+        <p>Select a teacher and a course from the lists below.</p>
+ 
+        <section class="assign-section">
+            <h3>New Teacher-Course Assignment</h3>
+            <form>
+                <label>Select Teacher</label>
+                <select name="selectTeacher" id="selectTeacher">
+                    <option value="">-- Select Teacher --</option>
+                    <option value="t01">Teacher 01 - Rahim</option>
+                    <option value="t02">Teacher 02 - Karim</option>
+                    <option value="t03">Teacher 03 - Salma</option>
+                </select>
+ 
+                <label >Select Course</label>
+                <select name="selectCourse" id="selectCourse">
+                    <option value="">-- Select Course --</option>
+                    <option value="wd-l3">Web Development L3</option>
+                    <option value="gd-l3">Graphic Design L3</option>
+                    <option value="dm-l3">Digital Marketing L3</option>
+                </select>
+ 
+                <button type="button">Assign Teacher</button>
+            </form>
+        </section>
+
+        <section class="assign-section">
+            <h3>Current Assignments (Sample Data)</h3>
+            <div class="assign-table-wrap">
+                <table class="assign-table">
+                         <tr>
+                            <th>SL</th>
+                            <th>Teacher</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Rahim</td>
+                            <td>Web Development L3</td>
+                            <td>Assigned</td>
+                            <td><button type="button">Remove</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Salma</td>
+                            <td>Graphic Design L3</td>
+                            <td>Assigned</td>
+                            <td><button type="button">Remove</button></td>
+                        </tr>
+                    
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Course Management - IIST LMP</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="admin-course-header">
+        <h1>IIST LMP - Admin Course Management</h1>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="admin-dashboard.html">Dashboard</a> |
+            <a href="admin-students.html">Students</a> |
+            <a href="admin-teachers.html">Teachers</a> |
+            <a href="admin-courses.html">Courses</a>
+        </nav>
+    </header>
+ 
+    <main class="admin-course-main">
+        <section class="admin-course-section">
+            <h2>Course Information Form</h2>
+            <form class="admin-course-form">
+                <label >Course ID</label>
+                <input type="text" name="courseId" placeholder="wd-l3">
+ 
+                <label >Course Title</label>
+                <input type="text" name="courseTitle" id="courseTitle">
+ 
+                <label>Level</label>
+                <select name="courseLevel" id="courseLevel" >
+                    <option value="">Select Level</option>
+                    <option value="2">Level 2</option>
+                    <option value="3">Level 3</option>
+                    <option value="4">Level 4</option>
+                </select>
+ 
+                <label >Duration</label>
+                <input type="text" name="courseDuration"
+                       placeholder="3 Months">
+ 
+                <label for="courseDescription">Description</label>
+                <textarea id="courseDescription" rows="3"></textarea>
+ 
+                <label>Status</label>
+                <select name="courseStatus" id="courseStatus">
+                    <option>Active</option>
+                    <option>Inactive</option>
+                </select>
+                <button type="button">Add Course (Demo)</button>
+            </form>
+        </section>
+ 
+        <section class="admin-course-section">
+            <h2>Sample Course List</h2>
+            <div class="admin-course-table-wrap">
+                <table class="admin-course-table">
+                        <tr>
+                            <th>ID</th>
+                            <th>Course</th>
+                            <th>Level</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        <tr>
+                            <td>wd-l3</td>
+                            <td>Web Development</td>
+                            <td>3</td>
+                            <td>3 Months</td>
+                            <td>Active</td>
+                            <td><button type="button">Edit</button>
+                                <button type="button">Delete</button></td>
+                        </tr>
+                        <tr>
+                            <td>gd-l3</td>
+                            <td>Graphic Design</td>
+                            <td>3</td>
+                            <td>3 Months</td>
+                            <td>Active</td>
+                            <td><button type="button">Edit</button>
+                                <button type="button">Delete</button></td>
+                        </tr>
+                        <tr>
+                            <td>dm-l3</td>
+                            <td>Digital Marketing</td>
+                            <td>3</td>
+                            <td>3 Months</td>
+                            <td>Active</td>
+                            <td><button type="button">Edit</button>
+                                <button type="button">Delete</button></td>
+                        </tr>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
