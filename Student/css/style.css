@@ -6,29 +6,30 @@
 }
 body{
     font-family: Arial, Helvetica, sans-serif;
-    background-color: antiquewhite;
+    background-color: rgb(219, 229, 239);
     line-height: 1.6;
 }
 header{
- background-color: rgb(180, 136, 77);
+ background-color: rgb(17, 52, 83);
     color: rgb(233, 237, 241);
     padding: 20px;
     text-align: center;
 }
 nav{
-    background-color: rgb(104, 67, 22);
+   
     padding: 12;
     text-align: center;
 }
 nav a{
-    color: rgb(246, 246, 211);
+   
+    color: rgb(7, 7, 8);
     text-decoration: none;
     margin: 0;
     font-weight: bold;
 }
 
 nav a:hover{
-    background-color: rgb(230, 191, 142);
+    background-color: rgb(180, 204, 224);
     padding: 7px;
     color: black;
     border-radius: 5px;
@@ -38,9 +39,9 @@ nav a:hover{
 main{
     max-width: 1200px;
     margin: 20px auto;
-    background-color: rgb(213, 187, 153);
+    background-color: rgb(205, 223, 237);
     padding: 20px;
-    border: 1px solid rgb(235, 214, 187) ;
+    border: 1px solid rgb(147, 188, 199) ;
     border-radius: 8px;
 }
 section, article{
@@ -55,7 +56,7 @@ img{
     border-radius: 16px;
 }
 footer{
-    background-color: rgb(120, 87, 47);
+    background-color: rgb(94, 127, 181);
     padding: 10px;
     color: aliceblue;
     text-align: center;
@@ -70,10 +71,10 @@ table{
 
 table th,td{
     padding: 5px;
-    border: 5px solid rgb(60, 28, 28);
+    border: 5px solid rgb(22, 20, 70);
 }
 table th{
-    background-color: rgb(70, 48, 21);
+    background-color: rgb(27, 24, 70);
     color: aliceblue;
 }
 /* table end */
@@ -81,13 +82,13 @@ table th{
 input,select, textarea{
     max-width:100% ;
     padding: 8px;
-    border:2px solid rgba(91, 30, 30, 0.263);
+    border:2px solid rgba(20, 38, 75, 0.392);
     border-radius: 10px;
     
 }
 
 button{
-    background-color: rgb(99, 74, 43);
+    background-color: rgb(130, 162, 199);
     color: aliceblue;
     border: none;
     padding: 9px 16px;
@@ -95,15 +96,15 @@ button{
     cursor: pointer;
 }
 button:hover{
-    background-color: rgb(155, 128, 87);
+    background-color: rgb(139, 188, 214);
 }
 .title-container{
-    background-color:rgb(169, 145, 98) ;
+    background-color:rgb(179, 189, 238) ;
       text-align: center; 
     padding: 20px;
 }
 .hero-container{
-     background-color:rgb(169, 145, 98) ;
+     background-color:rgb(155, 187, 223) ;
    
     padding: 20px 450px;
 }
@@ -118,11 +119,12 @@ button:hover{
     justify-content:center;
 }
 .course-card{
+    display: inline-block;
     width: 30%;
     min-width: 240px;
     padding: 16px;
-    border:1px solid rgb(101, 74, 17);
-    background-color: rgb(163, 131, 91);
+    border:1px solid rgb(34, 72, 92);
+    background-color: rgb(184, 221, 244);
     border-radius: 10px;
 
 }
@@ -137,10 +139,9 @@ button:hover{
 }
 .course-card a{
     display:inline-block;
-    background-color: rgb(137, 112, 80);
+    background-color: rgb(42, 32, 20);
     padding: 4px 14px;
     color: rgb(246, 235, 221);
-    text-decoration: none;
     border-radius: 10px;
 }
 .course-card a:hover{
@@ -161,3 +162,311 @@ background-color: rgb(34, 22, 5);
 }
 /* cousr-containerend */
 /* form end */
+/* student login start */
+
+.login-section{
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgb(162, 197, 218);
+border: 1px solid rgb(109, 126, 212) ;
+border-radius: 15px;
+}
+.login-section h2{ text-align:center;}
+.login-section label {
+    display:block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.login-section input{
+    display:block;
+    width: 100%;
+    padding: 10px;
+   border: 1px solid rgb(37, 24, 7) ;
+
+}
+.login-section button{
+    width:100%;
+}
+/* login end */
+/* enrollment start */
+.enrollment-card{
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgb(174, 145, 94);
+border: 1px solid burlywood ;
+border-radius: 15px;
+}
+.enrollment-card h2{ text-align:center;}
+.enrollment-card label {
+    display:block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.enrollment-card input{
+    display:block;
+    width: 100%;
+    padding: 10px;
+   border: 1px solid rgb(37, 24, 7) ;
+
+}
+.enrollment-card button{
+    width:100%;
+}
+/* enrollmengt end */
+/* studdent profile start */
+.profile-card{
+    max-width: 420px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgb(174, 145, 94);
+border: 1px solid burlywood ;
+border-radius: 15px;
+}
+.profile-card h2{ text-align:center;}
+.profile-card label {
+    display:block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.profile-card input{
+    display:block;
+    width: 100%;
+    padding: 10px;
+   border: 1px solid rgb(37, 24, 7) ;
+
+}
+.profile-card button{
+    width:100%;
+}
+.profile-link{
+    display: inline-block;
+    padding:9px 14px;
+    background-color: rgb(75, 53, 22);
+    color: aliceblue;
+    border-radius: 10px;
+
+}
+.profile-link:hover{
+    background-color: rgb(41, 28, 7);
+
+}
+/* ===== CLASS-4: COURSE DETAILS CSS START ===== */
+.details-container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+.course-detail-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+.course-detail-card img,
+.course-detail-card video {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin: 12px 0;
+}
+.course-detail-card img { border-radius: 6px; }
+.register-btn {
+    display: inline-block;
+    background: #17618b;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.register-btn:hover { background: #104866; }
+.card-group{ display: flex; gap: 2px; }
+/* ===== CLASS-5: REGISTRATION FORM CSS START ===== */
+.registration-section {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+.registration-section h2 { text-align: center; }
+.registration-section form { margin-top: 20px; }
+.registration-section label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+.registration-section input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaaaaa;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.registration-section button {
+    margin-top: 18px;
+    padding: 10px 20px;
+    background-color: #145a86;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.registration-section button:hover { background-color: #0b3c5d; }
+/* ===== CLASS-5: REGISTRATION FORM CSS END ===== */
+
+/* ===== CLASS-4: COURSE DETAILS CSS END ===== */
+
+
+/* studdent profile end */
+/* ===== CLASS-21: ADMIN STUDENTS CSS START ===== */
+.admin-students-header {
+    background: #173b63;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.admin-students-nav a { color: black; text-decoration: none; }
+.admin-students-main { max-width: 1150px; margin: 25px auto; padding: 0 15px; }
+.admin-students-panel { background: #f7f9fc; padding: 20px; border-radius: 8px; }
+.admin-students-search { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; }
+.admin-students-search input { padding: 9px; min-width: 230px; flex: 1; }
+.admin-students-search button, .admin-students-actions button {
+    padding: 7px 10px; border: 0; border-radius: 4px;
+    background: #235a8d; color: white; cursor: pointer;
+}
+.admin-students-table-wrap { overflow-x: auto; }
+.admin-students-table { width: 100%; border-collapse: collapse; background: white; }
+.admin-students-table th, .admin-students-table td {
+    border: 1px solid #d8e0e8; padding: 9px; text-align: left;
+}
+.admin-students-table th { background: #dceaf6; color: black; }
+.admin-students-actions { min-width: 245px; }
+.admin-students-actions button { margin: 2px; font-size: 12px; }
+.admin-students-note { color: #6a4a00; margin-top: 14px; }
+.admin-students-footer { text-align: center; padding: 15px; }
+@media (max-width: 600px) {
+    .admin-students-search { display: block; }
+    .admin-students-search input { width: 100%; min-width: 0; margin: 8px 0; }
+}
+/* ===== CLASS-21: ADMIN STUDENTS CSS END ===== */
+/* ===== CLASS-JS-14: VIEW CARD START ===== */
+#studentViewCard {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f5f8ff;
+}
+#studentViewCard[hidden] { display: none; }
+#studentViewText { white-space: pre-line; }
+/* ===== CLASS-JS-14: VIEW CARD END ===== */
+/* ===== CLASS-JS-15: EDIT FORM START ===== */
+#studentEditCard { margin-top: 18px; padding: 16px;
+  border: 1px solid #ccc; border-radius: 8px; background: #f5f8ff; }
+#studentEditCard[hidden] { display: none; }
+#studentEditCard label { display: block; margin-top: 10px; }
+#studentEditCard input { display: block; width: 100%;
+  max-width: 420px; padding: 8px; box-sizing: border-box; }
+#studentEditCard button { margin-top: 12px; }
+/* ===== CLASS-JS-15: EDIT FORM END ===== *//* ===== CLASS-JS-14: CSS MODAL START ===== */
+.student-modal[hidden]{display:none}.student-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:15px}
+.student-modal-box{background:white;border-radius:9px;padding:24px;width:100%;max-width:460px;max-height:90vh;overflow:auto;box-sizing:border-box;box-shadow:0 12px 30px #0003}
+.student-modal-box h3{margin-top:0}.student-modal-box p{line-height:1.5}.student-modal-box button{padding:9px 15px;margin-top:12px;cursor:pointer}
+/* ===== CLASS-JS-14: CSS MODAL END ===== */
+/* ===== CLASS-JS-15: EDIT MODAL START ===== */
+#studentEditForm label{display:block;margin:10px 0}#studentEditForm input,#studentEditForm select{display:block;width:100%;box-sizing:border-box;padding:9px;margin-top:4px;border:1px solid #bbb;border-radius:4px}
+/* ===== CLASS-JS-15: EDIT MODAL END ===== */
+/* ===== CLASS-JS-16: LOGIN MESSAGE START ===== */
+#studentLoginMessage {
+    margin-top: 12px;
+    font-weight: bold;
+}
+/* ===== CLASS-JS-16: LOGIN MESSAGE END ===== */
+/* ===== CLASS-JS-17: PROFILE START ===== */
+.profile-card { max-width: 520px; margin: 50px auto;
+    padding: 24px; border: 1px solid #ddd;
+    border-radius: 8px; background: white; }
+.profile-card h2 { text-align: center; }
+.profile-card p { margin: 14px 0; }
+#studentLogoutBtn { margin-top: 14px; padding: 10px 18px;
+    cursor: pointer; }
+#profileDetails[hidden] { display: none; }
+/* ===== CLASS-JS-17: PROFILE END ===== */
+/* ===== CLASS-JS-21: TEACHER MODAL START (ADD) ===== */
+#teacherViewModal:not([hidden]),
+#teacherEditModal:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 1000;
+}
+.teacher-modal-box {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: min(450px, 95%);
+    max-height: 90vh;
+    overflow: auto;
+}
+.teacher-modal-box label,
+.teacher-modal-box input,
+.teacher-modal-box select {
+    display: block;
+    width: 100%;
+    margin: 7px 0;
+}
+/* ===== CLASS-JS-21: TEACHER MODAL END ===== */
+
+/* ===== CLASS-JS-24: DASHBOARD TOP START (ADD) ===== */
+.teacher-dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+}
+#teacherWelcome { font-weight: bold; }
+#teacherLogoutBtn {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+/* ===== CLASS-JS-24: DASHBOARD TOP END ===== */
+
+/* ===== CLASS-JS-24: DASHBOARD TOP START (ADD) ===== */
+.teacher-dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+}
+#teacherWelcome { font-weight: bold; }
+#teacherLogoutBtn {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+/* ===== CLASS-JS-24: DASHBOARD TOP END ===== */
+/* ===== CLASS-JS-23: TEACHER PROFILE STYLE START (ADD) ===== */
+.teacher-profile {
+    padding: 18px;
+    margin: 18px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+.teacher-profile p { margin: 8px 0; }
+/* ===== CLASS-JS-23: TEACHER PROFILE STYLE END ===== */
