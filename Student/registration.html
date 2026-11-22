@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>IIST Learning Management Mini Portal</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <!-- Header Start -->
+        <header>
+            <h1>Registration-IIST LMP</h1>
+            <p>Learn Skills for a Better Future</p>
+        </header>
+        <!-- Header End-->
+
+        <!-- Navber Start-->
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="courses.html">Courses</a> |
+            <a href="course-details.html">Course Details</a> |
+            <a href="registration.html">Registration</a> |
+            <a href="student-login.html">Student Login</a> |
+            <a href="student-profile.html">Profile</a> |
+            <a href="enrollment.html">Enrollment</a> |
+            <a href="lessons.html">Lessons</a> |
+            <a href="activities.html">Activities</a>
+        </nav>
+        <!-- Navber End -->
+
+        <!-- Registration Start -->
+        <main>
+            <section class="registration-section">
+                <h2>Student Registration</h2>
+                <p>Complete the form to create your student account.</p>
+                <form id="registrationForm" action="#" method="post">
+                    <!-- Selected Course Start-->
+                    <label for="selectedCourse">Selected Course</label>
+                    <input type="text" id="selectedCourse" name="course"
+                        placeholder="Select course from Course Details"
+                        readonly>
+                    <!-- Selected Course End -->
+
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" name="studentName"
+                        placeholder="Enter full name" required>
+
+                    <label for="studentMobile">Mobile Number</label>
+                    <input type="tel" id="studentMobile" name="studentMobile"
+                        pattern="01[0-9]{9}" maxlength="11"
+                        title="Enter an 11-digit Bangladesh mobile number"
+                        placeholder="01XXXXXXXXX" required>
+
+                    <label for="studentEmail">Email</label>
+                    <input type="email" id="studentEmail" name="studentEmail"
+                        placeholder="Enter email" required>
+
+                    <label for="studentPassword">Password</label>
+                    <input type="password" id="studentPassword"
+                        name="studentPassword" minlength="8"
+                        placeholder="Minimum 8 characters" required>
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                        name="confirmPassword" minlength="8" required>
+
+                    <button type="submit">Register</button>
+                </form>
+                <p id="registrationMessage"></p>
+                <p>Already registered? <a
+                        href="student-login.html">Login</a></p>
+            </section>
+        </main>
+        <!-- Registration From End -->
+
+        <!-- Footer Start -->
+        <footer>
+            <p>&copy; 2026 IIST Institute. All Rights Reserved.</p>
+        </footer>
+        <!-- Footer End-->
+    </body>
+</html>
