@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>IIST Learning Management Mini Portal</title>
         <link rel="stylesheet" href="css/style.css">
+         <link rel="stylesheet" href="css/student.css">
     </head>
     <body>
         <!-- Header Start -->
@@ -22,7 +23,6 @@
             <a href="registration.html">Registration</a> |
             <a href="student-login.html">Student Login</a> |
             <a href="student-profile.html">Profile</a> |
-            <a href="enrollment.html">Enrollment</a> |
             <a href="lessons.html">Lessons</a> |
             <a href="activities.html">Activities</a>
         </nav>
@@ -43,26 +43,26 @@
 
                     <label for="studentName">Full Name</label>
                     <input type="text" id="studentName" name="studentName"
-                        placeholder="Enter full name" required>
+                        placeholder="Enter full name" >
 
                     <label for="studentMobile">Mobile Number</label>
                     <input type="tel" id="studentMobile" name="studentMobile"
                         pattern="01[0-9]{9}" maxlength="11"
                         title="Enter an 11-digit Bangladesh mobile number"
-                        placeholder="01XXXXXXXXX" required>
+                        placeholder="01XXXXXXXXX" >
 
                     <label for="studentEmail">Email</label>
                     <input type="email" id="studentEmail" name="studentEmail"
-                        placeholder="Enter email" required>
+                        placeholder="Enter email" >
 
                     <label for="studentPassword">Password</label>
                     <input type="password" id="studentPassword"
                         name="studentPassword" minlength="8"
-                        placeholder="Minimum 8 characters" required>
+                        placeholder="Minimum 8 characters" >
 
                     <label for="confirmPassword">Confirm Password</label>
                     <input type="password" id="confirmPassword"
-                        name="confirmPassword" minlength="8" required>
+                        name="confirmPassword" minlength="8" >
 
                     <button type="submit">Register</button>
                 </form>
