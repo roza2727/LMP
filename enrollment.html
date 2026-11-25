@@ -2,58 +2,107 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LMP: HOME</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Student Enrollment</title>
+     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student.css">
 </head>
 <body>
-    <header> 
-        <h1>Learning Management Portal</h1>
-        <P>Learn web development</P>
-        <nav>
-            <a href="index.html">Home</a>
-             <a href="students.html">Students</a>
-              <a href="teachers.html">Teachers</a>
-               <a href="courses.html">Courses</a>
-               <a href="lessons.html">Lessons</a>
-                <a href="activities.html">Activities</a>
-                
 
-        </nav>
-    </header>
-    <!-- end header  -->
-     <main>
-      <section class="enrollment-card">
-        <h2>Course Enrollment</h2>
-        <p>Choose a course and complete the form </p>
-        <form action="#">
-            <label for="enrollName">Student Name</label>
-            <input type="text"id="enrollName"
-            name="studentName" required>
-              
-            <label for="enrollEmail">Email</label>
-            <input type="email" id="enrollEmail"
-            name="Email" required>
-            
-            <label for="enrollCourse">Select Course</label>
-            <select name="course" id="enrollCourse" required>
-                <option value="Select a Course">Select a Course</option>
-                        <option value="wd-13">Web Development -Level 3</option>
-                                <option value="dm-13">Digital Market -Level 3</option>
-                                  <option value="gd-13">Graphic Design -Level 3</option>
-            </select>
-           <button type="submit">Enroll Now</button>
+<!-- ===== CLASS-1: HEADER START (KEEP) ===== -->
+<header>
+    <h1>Student Panel Mini Project</h1>
+    <p>Learn Skills for a Better Future</p>
+</header>
+<!-- ===== CLASS-1: HEADER END ===== -->
 
-        </form>
-        <p>Enroll is not save yet</p>
-       
+<!-- ===== CLASS-1: NAVIGATION START (KEEP) ===== -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="registration.html">Registration</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="enrollment.html">Enrollment</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="profile.html">Profile</a>
+    <a href="change-password.html">Change Password</a>
+    <a href="activity.html">Activity</a>
+</nav>
+<!-- ===== CLASS-1: NAVIGATION END ===== -->
 
-      </section>
-     </main>
-     <!-- end main -->
-      <footer>
-        <p>&copy; 2026 Learning Management Portal</p>
-      </footer>
-   <script src="app.js"></script>  
+<!-- ===== CLASS-8: ENROLLMENT FORM START (ADD) ===== -->
+<div class="form">
+
+    <h2>Student Course Enrollment</h2>
+
+    <form id="enrollmentForm" novalidate>
+
+        <label for="enrollEmail">
+            Registered Student
+        </label>
+
+        <select id="enrollEmail" name="enrollEmail">
+            <option value="">Select Student</option>
+        </select>
+        <p id="enrollErr1" class="error"></p>
+
+        <label for="enrollCourse">
+            Select Course
+        </label>
+
+        <select id="enrollCourse" name="enrollCourse">
+            <option value="">Select Course</option>
+            <option value="Web Development">
+                Web Development
+            </option>
+            <option value="Graphic Design">
+                Graphic Design
+            </option>
+            <option value="Digital Marketing">
+                Digital Marketing
+            </option>
+        </select>
+        <p id="enrollErr2" class="error"></p>
+
+        <label for="enrollDate">
+            Enrollment Date
+        </label>
+        <input type="date"
+               id="enrollDate"
+               name="enrollDate">
+        <p id="enrollErr3" class="error"></p>
+
+        <div class="form-buttons">
+            <input type="submit"
+                   value="Enroll Now"
+                   class="btn submit">
+
+            <input type="reset"
+                   value="Reset"
+                   class="btn reset">
+        </div>
+
+    </form>
+
+    <p id="enrollMsg"></p>
+
+    <p class="form-link">
+        <a href="my-courses.html">My Courses</a>
+    </p>
+
+</div>
+<!-- ===== CLASS-8: ENROLLMENT FORM END ===== -->
+
+<!-- ===== CLASS-1: FOOTER START (KEEP) ===== -->
+  <footer>
+            <p> 2026 IIST Institute. All Rights Reserved.</p>
+        </footer>
+<!-- ===== CLASS-1: FOOTER END ===== -->
+
+<!-- ===== CLASS-8: EXTERNAL JS START (ADD) ===== -->
+<script src="student.js"></script>
+<!-- ===== CLASS-8: EXTERNAL JS END ===== -->
+
 </body>
 </html>

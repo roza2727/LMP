@@ -1,63 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Login- IIST LMP</title>
-        <link rel="stylesheet" href="css/style.css">
-         <link rel="stylesheet" href="css/student.css">
-    </head>
-    <body>
-        <!-- Start Header -->
-        <header>
-            <h1>IIST Learning Management Mini Portal</h1>
-            <p>Learn Skills for a Better Future</p>
-        </header>
-        <!-- End Header -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
 
-        <!-- Start Navber -->
-        <nav>
-            <a href="index.html">Home</a> |
-            <a href="courses.html">Courses</a> |
-            <a href="course-details.html">Course Details</a> |
-            <a href="registration.html">Registration</a> |
-            <a href="student-login.html">Student Login</a> |
-            <a href="student-profile.html">Profile</a> |
-            <a href="enrollment.html">Enrollment</a> |
-            <a href="lessons.html">Lessons</a> |
-            <a href="activities.html">Activities</a>
-        </nav>
-        <!-- End Navber -->
+<!-- ===== CLASS-1: HEADER START (KEEP) ===== -->
+<header>
+    <h1>Student Panel Mini Project</h1>
+    <p>Learn Skills for a Better Future</p>
+</header>
+<!-- ===== CLASS-1: HEADER END ===== -->
 
-        <!-- Login Form Start -->
-        <main>
-            <section class="login-section">
-                <h2>Student Login</h2>
-                <p>Enter your email and password.</p>
+<!-- ===== CLASS-1: NAVIGATION START (KEEP) ===== -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="registration.html">Registration</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="enrollment.html">Enrollment</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="profile.html">Profile</a>
+    <a href="activity.html">Activity</a>
+</nav>
+<!-- ===== CLASS-1: NAVIGATION END ===== -->
 
-                <form action="#" method="get">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail"
-                        name="email" >
+<!-- ===== CLASS-4: LOGIN FORM START (ADD) ===== -->
+<div class="form">
 
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword"
-                        name="password" >
+    <h2>Student Login Form</h2>
 
-                    <button type="button">Login</button>
-                </form>
+    <form id="loginForm" novalidate>
 
-                <p>New student?
-                    <a href="registration.html">Register Here</a>
-                </p>
-            </section>
-        </main>
-        <!-- Login Form End -->
+        <label for="loginEmail">Email Address</label>
+        <input type="email"
+               id="loginEmail"
+               name="loginEmail">
+        <p id="loginErr1" class="error"></p>
 
-        <!-- Start Footer -->
-        <footer>
-            <p>&copy; 2026 IIST Institute. All Rights Reserved.</p>
-        </footer>
-        <!-- End Footer -->
-    </body>
+        <label for="loginPassword">Password</label>
+        <input type="password"
+               id="loginPassword"
+               name="loginPassword">
+        <p id="loginErr2" class="error"></p>
+
+        <div class="form-buttons">
+            <input type="submit"
+                   value="Login"
+                   class="btn submit">
+
+            <input type="reset"
+                   value="Reset"
+                   class="btn reset">
+        </div>
+
+    </form>
+
+    <p id="loginMsg"></p>
+
+    <p class="form-link">
+        New Student?
+        <a href="registration.html">Register Here</a>
+    </p>
+
+</div>
+<!-- ===== CLASS-4: LOGIN FORM END ===== -->
+
+<!-- ===== CLASS-1: FOOTER START (KEEP) ===== -->
+<footer>
+    <p>&copy; 2026 Student Panel Mini Project</p>
+</footer>
+<!-- ===== CLASS-1: FOOTER END ===== -->
+
+<!-- ===== CLASS-4: EXTERNAL JS START (ADD) ===== -->
+<script src="student.js"></script>
+<!-- ===== CLASS-4: EXTERNAL JS END ===== -->
+
+</body>
 </html>

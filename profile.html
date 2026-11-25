@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+      <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<!-- ===== CLASS-1: HEADER START (KEEP) ===== -->
+<header>
+    <h1>Student Panel Mini Project</h1>
+    <p>Learn Skills for a Better Future</p>
+</header>
+<!-- ===== CLASS-1: HEADER END ===== -->
+
+<!-- ===== CLASS-1: NAVIGATION START (KEEP) ===== -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="registration.html">Registration</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="enrollment.html">Enrollment</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="profile.html">Profile</a>
+    <a href="activity.html">Activity</a>
+</nav>
+<!-- ===== CLASS-1: NAVIGATION END ===== -->
+
+<!-- ===== CLASS-5: PROFILE START (ADD) ===== -->
+<main>
+    <h2>My Student Profile</h2>
+
+    <div class="student-card">
+
+        <p>Name: <span id="profileName"></span></p>
+        <p>Email: <span id="profileEmail"></span></p>
+        <p>Mobile: <span id="profilePhone"></span></p>
+        <p>Date of Birth:
+            <span id="profileDob"></span>
+        </p>
+        <p>Gender:
+            <span id="profileGender"></span>
+        </p>
+        <p>Department:
+            <span id="profileDepartment"></span>
+        </p>
+
+        <!-- ===== CLASS-6: PROFILE ACTION START (REPLACE) ===== -->
+
+<div class="profile-actions">
+    <button type="button" id="editProfileBtn">
+        Edit Profile
+    </button>
+
+    <button type="button" id="deleteProfileBtn">
+        Delete Account
+    </button>
+</div>
+<!-- ===== CLASS-7: PASSWORD LINK START (ADD) ===== -->
+<p>
+    <a href="change-password.html">
+        Change Password
+    </a>
+</p>
+<!-- ===== CLASS-7: PASSWORD LINK END ===== -->
+
+
+
+    </div>
+    <!-- ===== CLASS-6: PROFILE ACTION END ===== -->
+
+    <p id="profileMsg"></p>
+    <!-- ===== CLASS-6: EDIT FORM START (ADD) ===== -->
+
+<div id="editProfileBox" class="form" hidden>
+
+    <h2>Edit Student Profile</h2>
+
+    <form id="editProfileForm" novalidate>
+
+        <label for="editName">Full Name</label>
+        <input type="text" id="editName">
+        <p id="editErr1" class="error"></p>
+
+        <label for="editEmail">Email Address</label>
+        <input type="email" id="editEmail" readonly>
+
+        <label for="editPhone">Phone Number</label>
+        <input type="text" id="editPhone">
+        <p id="editErr2" class="error"></p>
+
+        <label for="editDob">Date of Birth</label>
+        <input type="date" id="editDob">
+
+        <label for="editGender">Gender</label>
+        <select id="editGender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="editDepartment">Department</label>
+        <select id="editDepartment">
+            <option value="">Select Department</option>
+            <option value="Computer">Computer</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Civil">Civil</option>
+            <option value="Textile">Textile</option>
+        </select>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn submit">
+                Update
+            </button>
+
+            <button type="button"
+                    class="btn reset"
+                    id="cancelEditBtn">
+                Cancel
+            </button>
+        </div>
+
+    </form>
+
+    <p id="editMsg"></p>
+
+</div>
+
+<!-- ===== CLASS-6: EDIT FORM END ===== -->
+
+</main>
+<!-- ===== CLASS-5: PROFILE END ===== -->
+
+<!-- ===== CLASS-1: FOOTER START (KEEP) ===== -->
+  <footer>
+            <p> 2026 IIST Institute. All Rights Reserved.</p>
+        </footer>
+<!-- ===== CLASS-1: FOOTER END ===== -->
+
+<script src="student.js"></script>
+
+</body>
+</html>

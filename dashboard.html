@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+   <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<!-- ===== CLASS-1: HEADER START (KEEP) ===== -->
+<header>
+    <h1>Student Panel Mini Project</h1>
+    <p>Learn Skills for a Better Future</p>
+</header>
+<!-- ===== CLASS-1: HEADER END ===== -->
+
+<!-- ===== CLASS-1: NAVIGATION START (KEEP) ===== -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="registration.html">Registration</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="enrollment.html">Enrollment</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="profile.html">Profile</a>
+    <a href="activity.html">Activity</a>
+</nav>
+<!-- ===== CLASS-1: NAVIGATION END ===== -->
+
+<!-- ===== CLASS-4: DASHBOARD START (ADD) ===== -->
+<!-- ===== CLASS-5: DASHBOARD START (REPLACE) ===== -->
+<main>
+    <h2>Student Dashboard</h2>
+
+    <p id="welcomeStudent">Welcome Student</p>
+
+    <div class="student-card">
+        <h3>Student Information</h3>
+
+        <p>Name: <span id="dashName"></span></p>
+        <p>Email: <span id="dashEmail"></span></p>
+        <p>Mobile: <span id="dashPhone"></span></p>
+        <p>Department: <span id="dashDepartment"></span></p>
+    </div>
+
+    <div class="dashboard-links">
+        <a href="enrollment.html">Enrollment</a>
+        <a href="my-courses.html">My Courses</a>
+        <a href="profile.html">My Profile</a>
+        <a href="activity.html">Activity</a>
+    </div>
+
+    <p id="dashMsg"></p>
+    <!-- ===== CLASS-11: DASHBOARD SUMMARY START (ADD) ===== -->
+
+<h3>Student Performance Summary (Demo)</h3>
+
+<label for="dashStudent">
+    Select Registered Student
+</label>
+
+<select id="dashStudent">
+    <option value="">Select Student</option>
+</select>
+
+<div class="summary-box">
+
+    <div class="summary-card">
+        <h3>Total Courses</h3>
+        <p id="totalCourses">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Quiz Attempts</h3>
+        <p id="totalQuiz">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Average Score</h3>
+        <p id="averageScore">0%</p>
+    </div>
+
+</div>
+
+<p>
+    <a href="quiz-result.html" class="btn">
+        View Quiz Results
+    </a>
+</p>
+
+<!-- ===== CLASS-11: DASHBOARD SUMMARY END ===== -->
+
+</main>
+<!-- ===== CLASS-5: DASHBOARD END ===== -->
+
+<!-- ===== CLASS-4: DASHBOARD END ===== -->
+
+<!-- ===== CLASS-1: FOOTER START (KEEP) ===== -->
+<footer>
+    <p>&copy; 2026 Student Panel Mini Project</p>
+</footer>
+<!-- ===== CLASS-1: FOOTER END ===== -->
+
+<script src="student.js"></script>
+
+</body>
+</html>

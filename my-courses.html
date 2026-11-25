@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Courses</title>
+   <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<!-- ===== CLASS-1: HEADER START (KEEP) ===== -->
+<header>
+    <h1>Student Panel Mini Project</h1>
+    <p>Learn Skills for a Better Future</p>
+</header>
+<!-- ===== CLASS-1: HEADER END ===== -->
+
+<!-- ===== CLASS-1: NAVIGATION START (KEEP) ===== -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="registration.html">Registration</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="enrollment.html">Enrollment</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="profile.html">Profile</a>
+    <a href="change-password.html">Change Password</a>
+    <a href="activity.html">Activity</a>
+</nav>
+<!-- ===== CLASS-1: NAVIGATION END ===== -->
+
+<!-- ===== CLASS-9: MY COURSES START (ADD) ===== -->
+<main>
+
+    <h2>My Enrolled Courses</h2>
+
+    <label for="courseStudent">
+        Select Registered Student (Demo)
+    </label>
+
+    <select id="courseStudent">
+        <option value="">Select Student</option>
+    </select>
+
+    <p id="courseMsg"></p>
+
+    <div class="course-table-box">
+        <table class="course-table">
+
+            <thead>
+                <tr>
+                    <th>SL</th>
+                    <th>Course Name</th>
+                    <th>Enrollment Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="myCoursesBody">
+            </tbody>
+
+        </table>
+    </div>
+
+    <p>
+        <a href="enrollment.html" class="btn">
+            Enroll in New Course
+        </a>
+    </p>
+
+</main>
+<!-- ===== CLASS-9: MY COURSES END ===== -->
+
+<!-- ===== CLASS-1: FOOTER START (KEEP) ===== -->
+<footer>
+    <p>&copy; 2026 Student Panel Mini Project</p>
+</footer>
+<!-- ===== CLASS-1: FOOTER END ===== -->
+
+<!-- ===== CLASS-9: EXTERNAL JS START (ADD) ===== -->
+<script src="student.js"></script>
+<!-- ===== CLASS-9: EXTERNAL JS END ===== -->
+
+</body>
+</html>

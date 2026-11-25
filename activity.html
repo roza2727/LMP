@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Student Activity & Quiz</title>
+      <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+<!-- ===== CLASS-1: HEADER START (KEEP) ===== -->
+<header>
+    <h1>Student Panel Mini Project</h1>
+    <p>Learn Skills for a Better Future</p>
+</header>
+<!-- ===== CLASS-1: HEADER END ===== -->
+
+<!-- ===== CLASS-1: NAVIGATION START (KEEP) ===== -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="registration.html">Registration</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="enrollment.html">Enrollment</a>
+    <a href="my-courses.html">My Courses</a>
+    <a href="profile.html">Profile</a>
+    <a href="change-password.html">Change Password</a>
+    <a href="activity.html">Activity</a>
+</nav>
+<!-- ===== CLASS-1: NAVIGATION END ===== -->
+
+<!-- ===== CLASS-10: ACTIVITY START (ADD) ===== -->
+<main>
+
+    <h2>Student Activity & MCQ Quiz</h2>
+
+    <div class="quiz-box">
+
+        <label for="quizStudent">
+            Select Registered Student (Demo)
+        </label>
+
+        <select id="quizStudent">
+            <option value="">Select Student</option>
+        </select>
+
+        <p id="quizErr1" class="error"></p>
+
+        <label for="quizCourse">
+            Select Enrolled Course
+        </label>
+
+        <select id="quizCourse">
+            <option value="">Select Course</option>
+        </select>
+
+        <p id="quizErr2" class="error"></p>
+
+        <form id="quizForm" novalidate>
+
+            <div id="quizQuestions"></div>
+
+            <p id="quizErr3" class="error"></p>
+
+            <button type="submit"
+                    id="submitQuizBtn"
+                    class="btn"
+                    disabled>
+                Submit Quiz
+            </button>
+
+            <button type="reset"
+                    class="btn reset">
+                Reset Answers
+            </button>
+
+        </form>
+
+        <p id="quizMsg"></p>
+
+    </div>
+<!-- ===== CLASS-11: RESULT LINK START (ADD) ===== -->
+<p>
+    <a href="quiz-result.html">
+        View Saved Quiz Results
+    </a>
+</p>
+
+<!-- ===== CLASS-11: RESULT LINK END ===== -->
+
+</main>
+<!-- ===== CLASS-10: ACTIVITY END ===== -->
+
+<!-- ===== CLASS-1: FOOTER START (KEEP) ===== -->
+<footer>
+    <p>&copy; 2026 Student Panel Mini Project</p>
+</footer>
+<!-- ===== CLASS-1: FOOTER END ===== -->
+
+<!-- ===== CLASS-10: EXTERNAL JS START (ADD) ===== -->
+<script src="student.js"></script>
+<!-- ===== CLASS-10: EXTERNAL JS END ===== -->
+
+</body>
+</html>
