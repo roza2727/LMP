@@ -139,11 +139,11 @@
 }
 
 #editProfileBtn {
-    background-color: orange;
+    background-color: rgb(162, 163, 195);
 }
 
 #deleteProfileBtn {
-    background-color: tomato;
+    background-color: rgb(157, 174, 208);
 }
 
 #profileMsg,

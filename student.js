@@ -130,7 +130,8 @@ else if (dob > todayDate) {
             phone: phone,
             dob: dob,
             gender: gender,
-            department: department
+            department: department,
+            password: password
         };
 
         students.push(student);
@@ -140,11 +141,12 @@ else if (dob > todayDate) {
             JSON.stringify(students)
         );
 
-        // Classroom demo only: password is not stored.
+        // FIX: form.reset() আগে করতে হবে, নইলে reset এর clearMessages() সফল মেসেজ মুছে ফেলে
+        form.reset();
+
+        // Classroom demo only: password plain text e save hocche.
         msg.innerHTML = "Registration Successful!";
         msg.style.color = "green";
-
-        form.reset();
     }
     else {
         msg.innerHTML = "Registration Unsuccessful!";
@@ -210,10 +212,39 @@ if (loginForm) {
         }
 
         // Password Validation
-        if (password === "") {
-            err2.innerHTML = "Please enter password";
-            flag = false;
-        }
+       if (flag === true) {
+
+    // Registered student khuje ber kora
+    const students = JSON.parse(
+        localStorage.getItem("spStudents") || "[]"
+    );
+
+    const found = students.find(function(st) {
+        return st.email.toLowerCase() === email;
+    });
+
+    if (!found) {
+        err1.innerHTML = "Email not registered";
+        flag = false;
+    }
+    else if (found.password !== password) {
+        err2.innerHTML = "Wrong password";
+        flag = false;
+    }
+    else {
+        // Profile page ei student er info dekhabe
+        localStorage.setItem("spDemoStudent", JSON.stringify(found));
+        localStorage.removeItem("spDemoDeleted");
+
+        msg.innerHTML = "Login successful.";
+        msg.style.color = "green";
+
+        setTimeout(function() {
+            window.location.href = "dashboard.html";
+        }, 1000);
+    }
+
+}
 
         if (flag === true) {
 
@@ -285,6 +316,14 @@ if (profileName) {
 
 /* ===== CLASS-5: PROFILE END ===== */
 /* ===== CLASS-6: PROFILE EDIT DELETE START ===== */
+
+// FIX: এই if ব্লক আর let student যোগ করা হয়েছে (শেষের } এর জোড়া)
+if (profileName) {
+
+let student = JSON.parse(
+    localStorage.getItem("spDemoStudent") || "null"
+);
+
 /* ===== CLASS-12: DEMO DELETE FIX START ===== */
 
 const demoDeleted =
@@ -456,6 +495,9 @@ if (!student) {
 
                 localStorage.removeItem("spDemoStudent");
 
+                // FIX: রিলোড দিলে demo profile যেন ফিরে না আসে
+                localStorage.setItem("spDemoDeleted", "true");
+
                 document.querySelector(".student-card")
                     .hidden = true;
 
@@ -541,12 +583,50 @@ if (changePasswordForm) {
                 flag = false;
             }
 
+            // Logged in student er old password check ar update
+            if (flag === true) {
+
+                const current = JSON.parse(
+                    localStorage.getItem("spDemoStudent") || "null"
+                );
+
+                const students = JSON.parse(
+                    localStorage.getItem("spStudents") || "[]"
+                );
+
+                const index = current
+                    ? students.findIndex(function(st) {
+                        return st.id === current.id;
+                    })
+                    : -1;
+
+                if (index === -1) {
+                    err1.innerHTML = "Please login first";
+                    flag = false;
+                }
+                else if (students[index].password !== oldPassword) {
+                    err1.innerHTML = "Old password is incorrect";
+                    flag = false;
+                }
+                else {
+                    students[index].password = newPassword;
+                    localStorage.setItem(
+                        "spStudents",
+                        JSON.stringify(students)
+                    );
+
+                    current.password = newPassword;
+                    localStorage.setItem(
+                        "spDemoStudent",
+                        JSON.stringify(current)
+                    );
+                }
+            }
+
             // Final Message
             if (flag === true) {
 
-                msg.innerHTML =
-                    "Validation Successful! " +
-                    "Password change requires backend verification.";
+                msg.innerHTML = "Password Changed Successfully!";
 
                 msg.style.color = "green";
 
@@ -626,6 +706,10 @@ const today =
     String(now.getDate()).padStart(2, "0");
 
 /* ===== CLASS-12: LOCAL DATE END ===== */
+
+    // FIX: enrollDate আগে declare করা হয়নি, তাই যোগ করা হলো
+    const enrollDate = document.getElementById("enrollDate");
+    enrollDate.value = today;
 
     // Enrollment Form Submit
     enrollmentForm.addEventListener(
@@ -1410,6 +1494,3 @@ if (dashStudent) {
 }
 
 /* ===== CLASS-11: DASHBOARD SUMMARY END ===== */
-
-
-

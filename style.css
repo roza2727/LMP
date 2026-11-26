@@ -16,19 +16,22 @@ header {
 
 /* ===== CLASS-1: NAVIGATION CSS START ===== */
 nav {
-    background-color: #263746;
+    background: #dceaf5;
+
     padding: 15px;
     text-align: center;
 }
 
 nav a {
-    color: white;
+    color: #123e61;
     text-decoration: none;
     margin: 10px;
 }
 
 nav a:hover {
-    color: yellow;
+    color: rgb(139, 32, 20);
+    text-decoration: underline;
+    
 }
 /* ===== CLASS-1: NAVIGATION CSS END ===== */
 
@@ -58,9 +61,12 @@ main {
 
 /* ===== CLASS-1: FOOTER CSS START ===== */
 footer {
-    background-color: #263746;
+    background-color: #08284f;
     color: white;
     text-align: center;
-    padding: 12px;
+    padding: 08px;
 }
 /* ===== CLASS-1: FOOTER CSS END ===== */
+nav a:hover{
+    text-decoration: none;
+}
