@@ -1494,3 +1494,252 @@ if (dashStudent) {
 }
 
 /* ===== CLASS-11: DASHBOARD SUMMARY END ===== */
+
+
+/* ===== CLASS-13: FORGOT PASSWORD + DASHBOARD ACCOUNT START (ADD) ===== */
+
+(function () {
+
+    function readStudents() {
+        return JSON.parse(localStorage.getItem("spStudents") || "[]");
+    }
+
+    function readCurrent() {
+        return JSON.parse(localStorage.getItem("spDemoStudent") || "null");
+    }
+
+    function setText(id, text) {
+        const box = document.getElementById(id);
+        if (box) box.innerHTML = text;
+    }
+
+    // Same rule as the Change Password page: minimum 8 characters
+    function newPasswordError(newPassword, oldPassword) {
+        if (newPassword === "") return "Please enter new password";
+        if (newPassword.length < 8) return "Password must be at least 8 characters";
+        if (oldPassword !== undefined && newPassword === oldPassword) {
+            return "New password must be different";
+        }
+        return "";
+    }
+
+    /* ----- Forgot password (student-login.html) ----- */
+    const forgotLink = document.getElementById("forgotLink");
+    const resetForm = document.getElementById("resetPasswordForm");
+
+    if (forgotLink && resetForm) {
+
+        function clearResetMessages() {
+            for (let i = 1; i <= 4; i++) setText("resetErr" + i, "");
+            setText("resetMsg", "");
+        }
+
+        forgotLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            resetForm.hidden = !resetForm.hidden;
+        });
+
+        document.getElementById("cancelResetBtn")
+            .addEventListener("click", function () {
+                resetForm.reset();
+                clearResetMessages();
+                resetForm.hidden = true;
+            });
+
+        resetForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+            clearResetMessages();
+
+            const email = document.getElementById("resetEmail")
+                .value.trim().toLowerCase();
+            const phone = document.getElementById("resetPhone").value.trim();
+            const newPassword = document.getElementById("resetNew").value;
+            const confirmPassword = document.getElementById("resetConfirm").value;
+
+            let flag = true;
+
+            if (email === "") {
+                setText("resetErr1", "Please enter your email");
+                flag = false;
+            }
+            else if (!email.includes("@") || !email.includes(".")) {
+                setText("resetErr1", "Invalid Email");
+                flag = false;
+            }
+
+            if (phone === "") {
+                setText("resetErr2", "Please enter your mobile number");
+                flag = false;
+            }
+            else if (!/^01[0-9]{9}$/.test(phone)) {
+                setText("resetErr2", "Enter valid 11 digit mobile");
+                flag = false;
+            }
+
+            const pwError = newPasswordError(newPassword);
+            if (pwError) {
+                setText("resetErr3", pwError);
+                flag = false;
+            }
+
+            if (confirmPassword === "") {
+                setText("resetErr4", "Please confirm new password");
+                flag = false;
+            }
+            else if (newPassword !== confirmPassword) {
+                setText("resetErr4", "Passwords do not match");
+                flag = false;
+            }
+
+            const msg = document.getElementById("resetMsg");
+
+            if (flag === true) {
+
+                // Identity check: registered email + registered mobile
+                const students = readStudents();
+                const index = students.findIndex(function (st) {
+                    return st.email.toLowerCase() === email &&
+                           (st.phone || st.mobile) === phone;
+                });
+
+                if (index === -1) {
+                    msg.innerHTML = "No account matches this email and mobile number.";
+                    msg.style.color = "red";
+                    return;
+                }
+
+                if (students[index].password === newPassword) {
+                    setText("resetErr3", "New password must be different");
+                    return;
+                }
+
+                students[index].password = newPassword;
+                localStorage.setItem("spStudents", JSON.stringify(students));
+
+                // keep the logged-in copy (if any) in step
+                const current = readCurrent();
+                if (current && current.id === students[index].id) {
+                    current.password = newPassword;
+                    localStorage.setItem("spDemoStudent", JSON.stringify(current));
+                }
+
+                resetForm.reset();
+                resetForm.hidden = true;
+
+                const loginMsg = document.getElementById("loginMsg");
+                loginMsg.innerHTML =
+                    "Password reset successful. Please login with your new password.";
+                loginMsg.style.color = "green";
+            }
+            else {
+                msg.innerHTML = "Password reset unsuccessful!";
+                msg.style.color = "red";
+            }
+        });
+    }
+
+    /* ----- Dashboard: update password + logout (dashboard.html) ----- */
+    const logoutBtn = document.getElementById("logoutBtn");
+    const dashChangeBtn = document.getElementById("dashChangeBtn");
+    const dashForm = document.getElementById("dashPasswordForm");
+
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", function () {
+            localStorage.removeItem("spDemoStudent");
+            // stops the profile page from showing the built-in demo student
+            localStorage.setItem("spDemoDeleted", "true");
+            window.location.href = "student-login.html";
+        });
+    }
+
+    if (dashChangeBtn && dashForm) {
+
+        function clearDashMessages() {
+            for (let i = 1; i <= 3; i++) setText("dashErr" + i, "");
+            setText("dashPassMsg", "");
+        }
+
+        dashChangeBtn.addEventListener("click", function () {
+            dashForm.hidden = !dashForm.hidden;
+        });
+
+        document.getElementById("dashCancelBtn")
+            .addEventListener("click", function () {
+                dashForm.reset();
+                clearDashMessages();
+                dashForm.hidden = true;
+            });
+
+        dashForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+            clearDashMessages();
+
+            const oldPassword = document.getElementById("dashOld").value;
+            const newPassword = document.getElementById("dashNew").value;
+            const confirmPassword = document.getElementById("dashConfirm").value;
+            const msg = document.getElementById("dashPassMsg");
+
+            let flag = true;
+
+            if (oldPassword === "") {
+                setText("dashErr1", "Please enter current password");
+                flag = false;
+            }
+
+            const pwError = newPasswordError(newPassword, oldPassword);
+            if (pwError) {
+                setText("dashErr2", pwError);
+                flag = false;
+            }
+
+            if (confirmPassword === "") {
+                setText("dashErr3", "Please confirm new password");
+                flag = false;
+            }
+            else if (newPassword !== confirmPassword) {
+                setText("dashErr3", "Passwords do not match");
+                flag = false;
+            }
+
+            if (flag === true) {
+
+                const current = readCurrent();
+                const students = readStudents();
+                const index = current
+                    ? students.findIndex(function (st) { return st.id === current.id; })
+                    : -1;
+
+                if (index === -1) {
+                    setText("dashErr1", "Please login first");
+                    flag = false;
+                }
+                else if (students[index].password !== oldPassword) {
+                    setText("dashErr1", "Current password is incorrect");
+                    flag = false;
+                }
+                else {
+                    students[index].password = newPassword;
+                    localStorage.setItem("spStudents", JSON.stringify(students));
+
+                    current.password = newPassword;
+                    localStorage.setItem("spDemoStudent", JSON.stringify(current));
+                }
+            }
+
+            if (flag === true) {
+                msg.innerHTML = "Password Updated Successfully!";
+                msg.style.color = "green";
+                dashForm.reset();
+            }
+            else {
+                msg.innerHTML = "Password Update Unsuccessful!";
+                msg.style.color = "red";
+            }
+        });
+    }
+
+})();
+
+/* ===== CLASS-13: FORGOT PASSWORD + DASHBOARD ACCOUNT END ===== */

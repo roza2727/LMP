@@ -355,3 +355,83 @@
 }
 
 /* ===== CLASS-11: RESULT CSS END ===== */
+/* ===== CLASS-13: FORGOT PASSWORD + LOGOUT CSS START (ADD) ===== */
+
+.forgot-link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+#resetPasswordForm {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f1f8ff;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+#resetPasswordForm[hidden],
+#dashPasswordForm[hidden] {
+    display: none;
+}
+
+#resetPasswordForm h3 {
+    text-align: center;
+    color: #174a76;
+}
+
+#resetPasswordForm label {
+    display: block;
+    margin-top: 12px;
+}
+
+#resetPasswordForm input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+#resetPasswordForm .btn,
+#dashPasswordForm .btn {
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#resetMsg,
+#dashPassMsg {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.dashboard-account {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #cccccc;
+}
+
+.dashboard-account > .btn {
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px;
+}
+
+.logout-btn {
+    background-color: #4042c1;
+}
+
+.logout-btn:hover {
+    background-color: #1e0e4c;
+}
+
+#dashPasswordForm {
+    margin-top: 20px;
+    text-align: left;
+    box-shadow: none;
+    border: 1px solid #cccccc;
+}
+
+/* ===== CLASS-13: FORGOT PASSWORD + LOGOUT CSS END ===== */

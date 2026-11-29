@@ -3,110 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assignment-LMP IIST</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Assignments - IIST LMP</title>
+    <link rel="stylesheet" href="teacher.css">
 </head>
 <body>
-    <header class="teacher-page-header">
-        <h2>Learning Management Portal</h2>
+    <header>
+        <h1>IIST Learning Management Mini Portal</h1>
         <p>Teacher Panel - Assignment Management</p>
     </header>
-    <!-- end header -->
-     <nav class="teacher-nav">
-        <a href="index.html">Home</a>
-        <a href="teacher-dashboard.html">Dashboard</a>
-        <a href="exams.html">Examp</a>
-        <a href="results.html">Result</a>
-        <a href="attendance.html">Attendance</a>
-        <a href="assignments.html">Assignment</a>
-     </nav>
-     <!-- end nav -->
-     <main class="assignment-container">
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="teacher-dashboard.html">Dashboard</a> |
+        <a href="teacher-students.html">Students</a> |
+        <a href="attendance.html">Attendance</a> |
+        <a href="exams.html">Exams</a> |
+        <a href="results.html">Results</a> |
+        <a href="teacher-quiz.html">Quiz</a> |
+        <a href="assignments.html">Assignments</a>
+    </nav>
+
+    <main class="assignment-container">
         <h2>Create Assignments</h2>
         <form action="#" class="assignment-form">
             <label for="assignmentTitle">Assignment Title</label>
-            <input type="text" id="assignmentTitle" placeholder="Enter assignment title" required>
-            <!-- <label for="assignmentCourse">Course</label> -->
-            <select name="" id="assignmentCourse" required>
+            <input type="text" id="assignmentTitle" name="title" placeholder="Enter assignment title" required>
+            <label for="assignmentCourse">Course</label>
+            <select name="course" id="assignmentCourse" required>
                 <option value="">Select your Course</option>
-                <option value="wd-l3">Web Development</option>
-                <option value="gd-l3">Graphic Design</option>
-                <option value="dm-l3">Digital Marketing</option>
             </select>
             <label for="assignmentDescription">Instructions</label>
-            <textarea name="" id="assignmentDescription" rows="3" required></textarea>
+            <textarea name="description" id="assignmentDescription" rows="3" required></textarea>
             <label for="assignmentDeadline">Submission Deadline</label>
-            <input type="date" name="" id="assignmentDeadline" required>
-            <label for="assignmentFile">Attachment(Optional)</label>
-            <input type="file" name="" id="assignmentFile">
+            <input type="date" name="deadline" id="assignmentDeadline" required>
+            <label for="assignmentFile">Attachment (Optional)</label>
+            <input type="file" name="attachment" id="assignmentFile">
             <button type="button">Create Assignment</button>
         </form>
-        <!-- assignment form end -->
-         <h2>Assignment List</h2>
-         <div class="assignment-table-wrap">
-            <table class="assignment-table">
-                <thead>
-                    <tr>
-                        <th>Sl</th>
-                        <th>Title</th>
-                        <th>Course</th>
-                        <th>CourseDeadline</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Build a simple Web Page</td>
-                        <td>Web Development</td>
-                        <td>2026-11-15</td>
-                        <td>Published</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Design a Poster</td>
-                        <td>Graphic Design</td>
-                        <td>2026-11-18</td>
-                        <td>Draft</td>
-                    </tr>
-                </tbody>
-            </table>
-         </div>
-         <!-- assignment list end -->
-         <h2>Student Submission</h2>
-         <div class="assignment-table-wrap">
-            <table class="assignment-table">
-                <thead>
-                    <tr>
-                        <th>Student</th>
-                        <th>Assignment</th>
-                        <th>Course</th>
-                        <th>Submitted</th>
-                        <th>Feedback</th>
-                        
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Humaira Kabir Era</td>
-                        <td>Build a simple Web Page</td>
-                        <td>Web Development</td>
-                        <td>Yes</td>
-                        <td>Pending</td>
-                    </tr>
-                    <tr>
-                        <td>Farih Mahjabin Roza</td>
-                        <td>Build a simple Web Page</td>
-                        <td>Web Development</td>
-                        <td>Yes</td>
-                        <td>Pending</td>
-                    </tr>
-                </tbody>
-            </table>
-         </div>
-         <!-- assignment submission end -->
-     </main>
 
-    <script src="app.js"></script>
+        <h2>Assignment List</h2>
+        <div class="assignment-table-wrap">
+            <table class="assignment-table"></table>
+        </div>
+
+        <h2>Student Submission</h2>
+        <div class="assignment-table-wrap">
+            <table class="assignment-table"></table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 IIST Polytechnic Institute.</p>
+    </footer>
+    <script src="teachers.js"></script>
 </body>
 </html>
