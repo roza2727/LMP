@@ -1,1496 +1,411 @@
-/* ===== CLASS-3: REGISTRATION VALIDATION START ===== */
+// =====================================================
+// student.js  -  IIST LMP  (Student role)
+// Storage keys: lmpStudents, lmpCourses
+// Session keys: lmpStudentLogin, lmpStudentEmail
+// =====================================================
 
-function validate(form) {
+// ---------- Validation rules ----------
+const NAME_RE = /^[A-Za-z][A-Za-z .'-]{2,49}$/;
+const MOBILE_RE = /^01[0-9]{9}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    const fullname = form.fullname.value.trim();
-    const email = form.email.value.trim().toLowerCase();
-    const phone = form.phone.value.trim();
-    const dob = form.dob.value;
-    const gender = form.gender.value;
-    const department = form.department.value;
-    const password = form.password.value;
-    const confirmPassword = form.confirmPassword.value;
-
-    const err1 = document.getElementById("err1");
-    const err2 = document.getElementById("err2");
-    const err3 = document.getElementById("err3");
-    const err4 = document.getElementById("err4");
-    const err5 = document.getElementById("err5");
-    const err6 = document.getElementById("err6");
-    const err7 = document.getElementById("err7");
-    const err8 = document.getElementById("err8");
-    const msg = document.getElementById("msg");
-
-    clearMessages();
-
-    let flag = true;
-
-    // Full Name Validation
-    if (fullname === "") {
-        err1.innerHTML = "Please enter your full name";
-        flag = false;
+function passwordError(pw) {
+    if (pw.length < 8) return "Password must be at least 8 characters.";
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) {
+        return "Password must contain at least one letter and one number.";
     }
-    else if (fullname.length < 5) {
-        err1.innerHTML = "Name must be at least 5 characters";
-        flag = false;
-    }
-
-    // Email Validation
-    if (email === "") {
-        err2.innerHTML = "Please enter your email";
-        flag = false;
-    }
-    else if (!email.includes("@") ||
-             !email.includes(".")) {
-        err2.innerHTML = "Invalid Email";
-        flag = false;
-    }
-
-    // Phone Validation
-    if (phone === "") {
-        err3.innerHTML = "Please enter phone number";
-        flag = false;
-    }
-    else if (!/^01[0-9]{9}$/.test(phone)) {
-        err3.innerHTML = "Enter valid 11 digit mobile";
-        flag = false;
-    }
-
-    // Date of Birth Validation
-    /* ===== CLASS-12: DOB VALIDATION START (REPLACE) ===== */
-
-const todayDate = new Date().toLocaleDateString("en-CA");
-
-if (dob === "") {
-    err4.innerHTML = "Please select date of birth";
-    flag = false;
-}
-else if (dob > todayDate) {
-    err4.innerHTML = "Future date is not allowed";
-    flag = false;
+    return "";
 }
 
-/* ===== CLASS-12: DOB VALIDATION END ===== */
-
-    // Gender Validation
-    if (gender === "") {
-        err5.innerHTML = "Please select gender";
-        flag = false;
+// ---------- Storage helpers ----------
+function getData(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value || fallback;
+    } catch (e) {
+        return fallback;
     }
-
-    // Department Validation
-    if (department === "") {
-        err6.innerHTML = "Please select department";
-        flag = false;
-    }
-
-    // Password Validation
-    if (password === "") {
-        err7.innerHTML = "Please enter password";
-        flag = false;
-    }
-    else if (password.length < 6) {
-        err7.innerHTML = "Minimum 6 characters required";
-        flag = false;
-    }
-
-    // Confirm Password Validation
-    if (confirmPassword === "") {
-        err8.innerHTML = "Please confirm password";
-        flag = false;
-    }
-    else if (password !== confirmPassword) {
-        err8.innerHTML = "Passwords do not match";
-        flag = false;
-    }
-
-    // Duplicate Email Check
-    const students = JSON.parse(
-        localStorage.getItem("spStudents") || "[]"
-    );
-
-    const existingStudent = students.find(
-        function(student) {
-            return student.email === email;
-        }
-    );
-
-    if (existingStudent) {
-        err2.innerHTML = "Email already registered";
-        flag = false;
-    }
-
-    // Final Validation and Save
-    if (flag === true) {
-
-        const student = {
-            id: Date.now(),
-            fullname: fullname,
-            email: email,
-            phone: phone,
-            dob: dob,
-            gender: gender,
-            department: department,
-            password: password
-        };
-
-        students.push(student);
-
-        localStorage.setItem(
-            "spStudents",
-            JSON.stringify(students)
-        );
-
-        // FIX: form.reset() আগে করতে হবে, নইলে reset এর clearMessages() সফল মেসেজ মুছে ফেলে
-        form.reset();
-
-        // Classroom demo only: password plain text e save hocche.
-        msg.innerHTML = "Registration Successful!";
-        msg.style.color = "green";
-    }
-    else {
-        msg.innerHTML = "Registration Unsuccessful!";
-        msg.style.color = "red";
-    }
-
-    return false;
 }
 
-/* ===== CLASS-3: REGISTRATION VALIDATION END ===== */
-
-
-/* ===== CLASS-3: RESET MESSAGES START ===== */
-
-function clearMessages() {
-
-    for (let i = 1; i <= 8; i++) {
-        document.getElementById(
-            "err" + i
-        ).innerHTML = "";
-    }
-
-    document.getElementById("msg").innerHTML = "";
+function saveData(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
 }
 
-/* ===== CLASS-3: RESET MESSAGES END ===== */
+// Courses that exist even if the admin has never opened the course page
+const DEFAULT_COURSES = [
+    { id: "wd-l3", title: "Web Development", level: "3", status: "Active" },
+    { id: "dm-l3", title: "Digital Marketing", level: "3", status: "Active" },
+    { id: "gd-l3", title: "Graphic Design", level: "3", status: "Active" }
+];
 
-/* ===== CLASS-4: LOGIN VALIDATION START (ADD) ===== */
+function getCourses() {
+    return getData("lmpCourses", DEFAULT_COURSES);
+}
 
-const loginForm = document.getElementById("loginForm");
+function findCourse(id) {
+    return getCourses().find(function (c) { return c.id === id; });
+}
 
-if (loginForm) {
+function getCourseTitle(id) {
+    const c = findCourse(id);
+    return c ? c.title + " - Level " + c.level : (id || "-");
+}
 
-    loginForm.addEventListener("submit", function(event) {
+// ---------- DOM helpers ----------
+function makeMessage(afterNode) {
+    const p = document.createElement("p");
+    p.setAttribute("role", "alert");
+    afterNode.parentNode.insertBefore(p, afterNode.nextSibling);
+    return p;
+}
 
-        event.preventDefault();
+function showMessage(el, text, ok) {
+    el.textContent = text;
+    el.style.color = ok ? "#1a7f37" : "#b12b2b";
+    el.style.fontWeight = "bold";
+    el.style.marginTop = "8px";
+}
 
-        const email = document.getElementById("loginEmail")
-            .value.trim().toLowerCase();
+// Builds a small form with labeled inputs + a message line.
+// fields = [{id, label, type, placeholder}]
+// onSubmit(values) must return {ok: true/false, text: "..."}
+function createSmallForm(title, fields, buttonText, onSubmit) {
+    const form = document.createElement("form");
+    form.noValidate = true;
+    form.style.cssText = "margin-top:15px;padding:15px;border:1px solid #d6dee8;" +
+        "border-radius:8px;background:#f7f9fc;";
 
-        const password = document.getElementById("loginPassword")
-            .value;
+    const h3 = document.createElement("h3");
+    h3.textContent = title;
+    form.appendChild(h3);
 
-        const err1 = document.getElementById("loginErr1");
-        const err2 = document.getElementById("loginErr2");
-        const msg = document.getElementById("loginMsg");
-
-        err1.innerHTML = "";
-        err2.innerHTML = "";
-        msg.innerHTML = "";
-
-        let flag = true;
-
-        // Email Validation
-        if (email === "") {
-            err1.innerHTML = "Please enter your email";
-            flag = false;
-        }
-        else if (!email.includes("@") ||
-                 !email.includes(".")) {
-            err1.innerHTML = "Invalid Email";
-            flag = false;
-        }
-
-        // Password Validation
-       if (flag === true) {
-
-    // Registered student khuje ber kora
-    const students = JSON.parse(
-        localStorage.getItem("spStudents") || "[]"
-    );
-
-    const found = students.find(function(st) {
-        return st.email.toLowerCase() === email;
+    const inputs = {};
+    fields.forEach(function (f) {
+        const label = document.createElement("label");
+        label.textContent = f.label;
+        label.style.cssText = "display:block;margin-top:10px;font-weight:bold;";
+        const input = document.createElement("input");
+        input.type = f.type || "text";
+        input.id = f.id;
+        input.placeholder = f.placeholder || "";
+        inputs[f.id] = input;
+        form.appendChild(label);
+        form.appendChild(input);
     });
 
-    if (!found) {
-        err1.innerHTML = "Email not registered";
-        flag = false;
-    }
-    else if (found.password !== password) {
-        err2.innerHTML = "Wrong password";
-        flag = false;
-    }
-    else {
-        // Profile page ei student er info dekhabe
-        localStorage.setItem("spDemoStudent", JSON.stringify(found));
-        localStorage.removeItem("spDemoDeleted");
+    const button = document.createElement("button");
+    button.type = "submit";
+    button.textContent = buttonText;
+    button.style.marginTop = "12px";
+    form.appendChild(button);
 
-        msg.innerHTML = "Login successful.";
-        msg.style.color = "green";
+    const msg = document.createElement("p");
+    form.appendChild(msg);
 
-        setTimeout(function() {
-            window.location.href = "dashboard.html";
-        }, 1000);
-    }
-
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const values = {};
+        Object.keys(inputs).forEach(function (id) { values[id] = inputs[id].value; });
+        const result = onSubmit(values);
+        showMessage(msg, result.text, result.ok);
+        if (result.ok) {
+            form.reset();
+        }
+    });
+    return form;
 }
 
-        if (flag === true) {
-
-            // Password verification requires a backend.
-            msg.innerHTML =
-                "Validation successful. " +
-                "Backend login is not connected yet.";
-
-            msg.style.color = "green";
-
-        }
-        else {
-            msg.innerHTML = "Validation Unsuccessful!";
-            msg.style.color = "red";
-        }
-
-    });
-
-    loginForm.addEventListener("reset", function() {
-        document.getElementById("loginErr1").innerHTML = "";
-        document.getElementById("loginErr2").innerHTML = "";
-        document.getElementById("loginMsg").innerHTML = "";
-    });
-
+function isStudentLoggedIn() {
+    return sessionStorage.getItem("lmpStudentLogin") === "true";
 }
 
-/* ===== CLASS-4: LOGIN VALIDATION END ===== */
-/* ===== CLASS-5: READ STUDENTS START (ADD) ===== */
+function getLoggedStudent() {
+    const email = sessionStorage.getItem("lmpStudentEmail");
+    return getData("lmpStudents", []).find(function (s) { return s.email === email; });
+}
 
-const savedStudents = JSON.parse(
-    localStorage.getItem("spStudents") || "[]"
-);
+function studentLogout() {
+    sessionStorage.removeItem("lmpStudentLogin");
+    sessionStorage.removeItem("lmpStudentEmail");
+    window.location.replace("student-login.html");
+}
 
-console.log("Registered Students:", savedStudents);
+// =====================================================
+// PAGE SETUP
+// =====================================================
+document.addEventListener("DOMContentLoaded", function () {
+    const page = location.pathname.split("/").pop();
+    const protectedPages = ["student-profile.html", "enrollment.html"];
 
-// Student data display practice
-savedStudents.forEach(function(student, index) {
-    console.log(index + 1, student.fullname);
+    if (protectedPages.indexOf(page) !== -1) {
+        if (!isStudentLoggedIn() || !getLoggedStudent()) {
+            sessionStorage.removeItem("lmpStudentLogin");
+            sessionStorage.removeItem("lmpStudentEmail");
+            window.location.replace("student-login.html");
+            return;
+        }
+    }
+
+    addLogoutLink();
+    initRegistration();
+    initStudentLogin();
+    initStudentProfile();
 });
 
-/* ===== CLASS-5: READ STUDENTS END ===== */
-
-
-/* ===== CLASS-5: DASHBOARD START (ADD) ===== */
-
-const dashName = document.getElementById("dashName");
-
-if (dashName) {
-
-    document.getElementById("dashMsg").innerHTML =
-        "Student login verification is pending.";
-
+// Adds a Logout link to the navbar while a student is logged in
+function addLogoutLink() {
+    if (!isStudentLoggedIn()) return;
+    const nav = document.querySelector("nav");
+    if (!nav) return;
+    nav.appendChild(document.createTextNode(" | "));
+    const a = document.createElement("a");
+    a.href = "#";
+    a.textContent = "Logout";
+    a.addEventListener("click", function (e) {
+        e.preventDefault();
+        studentLogout();
+    });
+    nav.appendChild(a);
 }
 
-/* ===== CLASS-5: DASHBOARD END ===== */
+// =====================================================
+// STUDENT REGISTRATION
+// =====================================================
+function initRegistration() {
+    const form = document.getElementById("registrationForm");
+    if (!form) return;
 
+    const courseInput = document.getElementById("selectedCourse");
+    const message = document.getElementById("registrationMessage");
+    form.noValidate = true; // we show our own messages
 
-/* ===== CLASS-5: PROFILE START (ADD) ===== */
-
-const profileName =
-    document.getElementById("profileName");
-
-if (profileName) {
-
-    document.getElementById("profileMsg").innerHTML =
-        "Profile access requires student login.";
-
-}
-
-/* ===== CLASS-5: PROFILE END ===== */
-/* ===== CLASS-6: PROFILE EDIT DELETE START ===== */
-
-// FIX: এই if ব্লক আর let student যোগ করা হয়েছে (শেষের } এর জোড়া)
-if (profileName) {
-
-let student = JSON.parse(
-    localStorage.getItem("spDemoStudent") || "null"
-);
-
-/* ===== CLASS-12: DEMO DELETE FIX START ===== */
-
-const demoDeleted =
-    localStorage.getItem("spDemoDeleted");
-
-if (!student && demoDeleted !== "true") {
-
-    student = {
-        id: 1,
-        fullname: "Rahim Ahmed",
-        email: "demo@example.com",
-        phone: "01712345678",
-        dob: "2005-06-15",
-        gender: "Male",
-        department: "Computer"
-    };
-
-    localStorage.setItem(
-        "spDemoStudent",
-        JSON.stringify(student)
-    );
-}
-
-if (!student) {
-    document.querySelector(".student-card").hidden = true;
-    document.getElementById("profileMsg").innerHTML =
-        "Demo Profile Deleted!";
-}
-
-/* ===== CLASS-12: DEMO DELETE FIX END ===== */
-
-
-    // Display Profile
-    function showProfile() {
-
-        student = JSON.parse(
-            localStorage.getItem("spDemoStudent") || "null"
-        );
-
-        if (!student) {
-            return;
-        }
-
-        document.getElementById("profileName")
-            .textContent = student.fullname;
-
-        document.getElementById("profileEmail")
-            .textContent = student.email;
-
-        document.getElementById("profilePhone")
-            .textContent = student.phone;
-
-        document.getElementById("profileDob")
-            .textContent = student.dob;
-
-        document.getElementById("profileGender")
-            .textContent = student.gender;
-
-        document.getElementById("profileDepartment")
-            .textContent = student.department;
+    // Fill the selected course from ?course=wd-l3
+    const courseId = new URLSearchParams(window.location.search).get("course");
+    const course = courseId ? findCourse(courseId) : null;
+    if (course && course.status !== "Inactive") {
+        courseInput.value = course.title + " - Level " + course.level;
+        courseInput.dataset.courseId = course.id;
     }
 
-    showProfile();
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
 
-    // Edit Button
-    document.getElementById("editProfileBtn")
-        .addEventListener("click", function() {
+        const name = document.getElementById("studentName").value.trim();
+        const mobile = document.getElementById("studentMobile").value.trim();
+        const email = document.getElementById("studentEmail").value.trim().toLowerCase();
+        const password = document.getElementById("studentPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const selectedCourse = courseInput.dataset.courseId || "";
 
-            document.getElementById("editProfileBox")
-                .hidden = false;
+        if (selectedCourse === "") {
+            return showMessage(message, "Please choose a course from the Course Details page first.", false);
+        }
+        if (name === "") return showMessage(message, "Full name is required.", false);
+        if (!NAME_RE.test(name)) {
+            return showMessage(message, "Name must be 3-50 characters (letters, spaces, . ' - only).", false);
+        }
+        if (mobile === "") return showMessage(message, "Mobile number is required.", false);
+        if (!MOBILE_RE.test(mobile)) {
+            return showMessage(message, "Mobile must be 11 digits and start with 01.", false);
+        }
+        if (email === "") return showMessage(message, "Email is required.", false);
+        if (!EMAIL_RE.test(email)) return showMessage(message, "Enter a valid email address.", false);
+        if (password === "") return showMessage(message, "Password is required.", false);
+        const pErr = passwordError(password);
+        if (pErr) return showMessage(message, pErr, false);
+        if (confirmPassword === "") return showMessage(message, "Please confirm your password.", false);
+        if (password !== confirmPassword) return showMessage(message, "Passwords do not match.", false);
 
-            document.getElementById("editName")
-                .value = student.fullname;
+        const students = getData("lmpStudents", []);
+        if (students.some(function (s) { return s.email === email; })) {
+            return showMessage(message, "Email already registered!", false);
+        }
+        if (students.some(function (s) { return s.mobile === mobile; })) {
+            return showMessage(message, "Mobile number already registered!", false);
+        }
 
-            document.getElementById("editEmail")
-                .value = student.email;
-
-            document.getElementById("editPhone")
-                .value = student.phone;
-
-            document.getElementById("editDob")
-                .value = student.dob;
-
-            document.getElementById("editGender")
-                .value = student.gender;
-
-            document.getElementById("editDepartment")
-                .value = student.department;
+        students.push({
+            name: name,
+            mobile: mobile,
+            email: email,
+            password: password,
+            course: selectedCourse,
+            status: "Pending"
         });
+        saveData("lmpStudents", students);
 
-    // Update Profile
-    document.getElementById("editProfileForm")
-        .addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const name = document.getElementById("editName")
-                .value.trim();
-
-            const phone = document.getElementById("editPhone")
-                .value.trim();
-
-            const err1 = document.getElementById("editErr1");
-            const err2 = document.getElementById("editErr2");
-
-            err1.innerHTML = "";
-            err2.innerHTML = "";
-
-            let flag = true;
-
-            if (name.length < 5) {
-                err1.innerHTML =
-                    "Name must be at least 5 characters";
-                flag = false;
-            }
-
-            if (!/^01[0-9]{9}$/.test(phone)) {
-                err2.innerHTML =
-                    "Enter valid 11 digit mobile";
-                flag = false;
-            }
-
-            if (flag === true) {
-
-                student.fullname = name;
-                student.phone = phone;
-                student.dob =
-                    document.getElementById("editDob").value;
-
-                student.gender =
-                    document.getElementById("editGender").value;
-
-                student.department =
-                    document.getElementById("editDepartment").value;
-
-                localStorage.setItem(
-                    "spDemoStudent",
-                    JSON.stringify(student)
-                );
-
-                showProfile();
-
-                document.getElementById("editProfileBox")
-                    .hidden = true;
-
-                document.getElementById("profileMsg")
-                    .innerHTML = "Profile Updated Successfully!";
-            }
-
-        });
-
-    // Cancel Edit
-    document.getElementById("cancelEditBtn")
-        .addEventListener("click", function() {
-
-            document.getElementById("editProfileBox")
-                .hidden = true;
-        });
-
-    // Delete Demo Profile
-    document.getElementById("deleteProfileBtn")
-        .addEventListener("click", function() {
-
-            const answer = confirm(
-                "Do you want to delete this demo profile?"
-            );
-
-            if (answer === true) {
-
-                localStorage.removeItem("spDemoStudent");
-
-                // FIX: রিলোড দিলে demo profile যেন ফিরে না আসে
-                localStorage.setItem("spDemoDeleted", "true");
-
-                document.querySelector(".student-card")
-                    .hidden = true;
-
-                document.getElementById("editProfileBox")
-                    .hidden = true;
-
-                document.getElementById("profileMsg")
-                    .innerHTML = "Demo Profile Deleted!";
-
-            }
-        });
-
+        showMessage(message, "Registration successful! Redirecting to login...", true);
+        form.reset();
+        setTimeout(function () {
+            window.location.href = "student-login.html";
+        }, 1500);
+    });
 }
 
-/* ===== CLASS-6: PROFILE EDIT DELETE END ===== */
-/* ===== CLASS-7: CHANGE PASSWORD START (ADD) ===== */
+// =====================================================
+// STUDENT LOGIN + FORGOT / RESET PASSWORD
+// =====================================================
+function initStudentLogin() {
+    const section = document.querySelector(".login-section");
+    const emailInput = document.getElementById("loginEmail");
+    const passInput = document.getElementById("loginPassword");
+    if (!section || !emailInput || !passInput) return;
 
-const changePasswordForm =
-    document.getElementById("changePasswordForm");
+    const form = emailInput.form;
+    const button = form.querySelector("button");
+    const message = makeMessage(form);
+    form.noValidate = true;
 
-if (changePasswordForm) {
+    function login() {
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passInput.value;
 
-    changePasswordForm.addEventListener(
-        "submit",
-        function(event) {
+        if (email === "") return showMessage(message, "Email is required.", false);
+        if (!EMAIL_RE.test(email)) return showMessage(message, "Enter a valid email address.", false);
+        if (password === "") return showMessage(message, "Password is required.", false);
 
-            event.preventDefault();
-
-            const oldPassword =
-                document.getElementById("oldPassword").value;
-
-            const newPassword =
-                document.getElementById("newPassword").value;
-
-            const confirmPassword =
-                document.getElementById("confirmNewPassword").value;
-
-            const err1 = document.getElementById("passErr1");
-            const err2 = document.getElementById("passErr2");
-            const err3 = document.getElementById("passErr3");
-            const msg = document.getElementById("passMsg");
-
-            err1.innerHTML = "";
-            err2.innerHTML = "";
-            err3.innerHTML = "";
-            msg.innerHTML = "";
-
-            let flag = true;
-
-            // Old Password Validation
-            if (oldPassword === "") {
-                err1.innerHTML =
-                    "Please enter old password";
-                flag = false;
-            }
-
-            // New Password Validation
-            if (newPassword === "") {
-                err2.innerHTML =
-                    "Please enter new password";
-                flag = false;
-            }
-            else if (newPassword.length < 8) {
-                err2.innerHTML =
-                    "Password must be at least 8 characters";
-                flag = false;
-            }
-            else if (newPassword === oldPassword) {
-                err2.innerHTML =
-                    "New password must be different";
-                flag = false;
-            }
-
-            // Confirm Password Validation
-            if (confirmPassword === "") {
-                err3.innerHTML =
-                    "Please confirm new password";
-                flag = false;
-            }
-            else if (newPassword !== confirmPassword) {
-                err3.innerHTML =
-                    "Passwords do not match";
-                flag = false;
-            }
-
-            // Logged in student er old password check ar update
-            if (flag === true) {
-
-                const current = JSON.parse(
-                    localStorage.getItem("spDemoStudent") || "null"
-                );
-
-                const students = JSON.parse(
-                    localStorage.getItem("spStudents") || "[]"
-                );
-
-                const index = current
-                    ? students.findIndex(function(st) {
-                        return st.id === current.id;
-                    })
-                    : -1;
-
-                if (index === -1) {
-                    err1.innerHTML = "Please login first";
-                    flag = false;
-                }
-                else if (students[index].password !== oldPassword) {
-                    err1.innerHTML = "Old password is incorrect";
-                    flag = false;
-                }
-                else {
-                    students[index].password = newPassword;
-                    localStorage.setItem(
-                        "spStudents",
-                        JSON.stringify(students)
-                    );
-
-                    current.password = newPassword;
-                    localStorage.setItem(
-                        "spDemoStudent",
-                        JSON.stringify(current)
-                    );
-                }
-            }
-
-            // Final Message
-            if (flag === true) {
-
-                msg.innerHTML = "Password Changed Successfully!";
-
-                msg.style.color = "green";
-
-                changePasswordForm.reset();
-
-            }
-            else {
-
-                msg.innerHTML =
-                    "Password Validation Unsuccessful!";
-
-                msg.style.color = "red";
-            }
-
+        const student = getData("lmpStudents", []).find(function (s) {
+            return s.email === email && s.password === password;
+        });
+        if (!student) return showMessage(message, "Invalid email or password!", false);
+        if (student.status === "Rejected") {
+            return showMessage(message, "Your registration was rejected. Please contact the administration.", false);
         }
-    );
 
-    // Reset Error Messages
-    changePasswordForm.addEventListener(
-        "reset",
-        function() {
+        sessionStorage.setItem("lmpStudentLogin", "true");
+        sessionStorage.setItem("lmpStudentEmail", student.email);
+        window.location.href = "student-profile.html";
+    }
 
-            document.getElementById("passErr1")
-                .innerHTML = "";
+    button.addEventListener("click", login);
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        login();
+    });
 
-            document.getElementById("passErr2")
-                .innerHTML = "";
+    // ----- Forgot password -----
+    const linkWrap = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = "#";
+    link.textContent = "Forgot Password?";
+    linkWrap.appendChild(link);
+    message.parentNode.insertBefore(linkWrap, message.nextSibling);
 
-            document.getElementById("passErr3")
-                .innerHTML = "";
+    // Identity is checked with email + registered mobile number
+    const resetForm = createSmallForm("Reset Password", [
+        { id: "resetEmail", label: "Registered Email", type: "email", placeholder: "Enter your email" },
+        { id: "resetMobile", label: "Registered Mobile", type: "tel", placeholder: "01XXXXXXXXX" },
+        { id: "resetNew", label: "New Password", type: "password", placeholder: "Minimum 8 characters" },
+        { id: "resetConfirm", label: "Confirm New Password", type: "password" }
+    ], "Reset Password", function (v) {
+        const email = v.resetEmail.trim().toLowerCase();
+        const mobile = v.resetMobile.trim();
 
-            document.getElementById("passMsg")
-                .innerHTML = "";
+        if (!EMAIL_RE.test(email)) return { ok: false, text: "Enter a valid email address." };
+        if (!MOBILE_RE.test(mobile)) return { ok: false, text: "Mobile must be 11 digits and start with 01." };
 
+        const students = getData("lmpStudents", []);
+        const student = students.find(function (s) {
+            return s.email === email && s.mobile === mobile;
+        });
+        if (!student) return { ok: false, text: "No account matches this email and mobile number." };
+
+        const pErr = passwordError(v.resetNew);
+        if (pErr) return { ok: false, text: pErr };
+        if (v.resetNew !== v.resetConfirm) return { ok: false, text: "Passwords do not match." };
+        if (v.resetNew === student.password) {
+            return { ok: false, text: "New password must be different from the old one." };
         }
-    );
 
+        student.password = v.resetNew;
+        saveData("lmpStudents", students);
+        resetForm.hidden = true;
+        showMessage(message, "Password reset successful. Please login with your new password.", true);
+        return { ok: true, text: "" };
+    });
+    resetForm.hidden = true;
+    linkWrap.parentNode.insertBefore(resetForm, linkWrap.nextSibling);
+
+    link.addEventListener("click", function (e) {
+        e.preventDefault();
+        resetForm.hidden = !resetForm.hidden;
+    });
 }
 
-/* ===== CLASS-7: CHANGE PASSWORD END ===== */
+// =====================================================
+// STUDENT PROFILE (+ change password, logout)
+// =====================================================
+function initStudentProfile() {
+    const card = document.querySelector(".profile-card");
+    if (!card) return;
 
-/* ===== CLASS-8: ENROLLMENT START (ADD) ===== */
+    const student = getLoggedStudent();
+    if (!student) return; // guard already redirected
 
-const enrollmentForm =
-    document.getElementById("enrollmentForm");
+    // Remove the sample paragraphs, keep the note and the link
+    card.querySelectorAll("p").forEach(function (p) {
+        if (!p.classList.contains("profile-note")) p.remove();
+    });
+    const note = card.querySelector(".profile-note");
+    if (note) note.textContent = "Your student information";
+    const link = card.querySelector(".profile-link");
 
-if (enrollmentForm) {
-
-    // Read Registered Students
-    const students = JSON.parse(
-        localStorage.getItem("spStudents") || "[]"
-    );
-
-    const enrollEmail =
-        document.getElementById("enrollEmail");
-
-    // Display Registered Students in Dropdown
-    students.forEach(function(student) {
-
-        const option = document.createElement("option");
-
-        option.value = student.email;
-        option.textContent =
-            student.fullname + " (" + student.email + ")";
-
-        enrollEmail.appendChild(option);
+    const rows = [
+        ["Name", student.name],
+        ["Mobile", student.mobile],
+        ["Email", student.email],
+        ["Course", getCourseTitle(student.course)],
+        ["Enrollment Status", student.status || "Pending"]
+    ];
+    rows.forEach(function (r) {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = r[0] + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(r[1]));
+        card.insertBefore(p, link);
     });
 
-    // Enrollment Date
-    /* ===== CLASS-12: LOCAL DATE START (REPLACE) ===== */
-
-const now = new Date();
-
-const today =
-    now.getFullYear() + "-" +
-    String(now.getMonth() + 1).padStart(2, "0") + "-" +
-    String(now.getDate()).padStart(2, "0");
-
-/* ===== CLASS-12: LOCAL DATE END ===== */
-
-    // FIX: enrollDate আগে declare করা হয়নি, তাই যোগ করা হলো
-    const enrollDate = document.getElementById("enrollDate");
-    enrollDate.value = today;
-
-    // Enrollment Form Submit
-    enrollmentForm.addEventListener(
-        "submit",
-        function(event) {
-
-            event.preventDefault();
-
-            const email = enrollEmail.value;
-
-            const course =
-                document.getElementById("enrollCourse").value;
-
-            const date = enrollDate.value;
-
-            const err1 =
-                document.getElementById("enrollErr1");
-
-            const err2 =
-                document.getElementById("enrollErr2");
-
-            const err3 =
-                document.getElementById("enrollErr3");
-
-            const msg =
-                document.getElementById("enrollMsg");
-
-            err1.innerHTML = "";
-            err2.innerHTML = "";
-            err3.innerHTML = "";
-            msg.innerHTML = "";
-
-            let flag = true;
-
-            // Student Validation
-            if (email === "") {
-                err1.innerHTML =
-                    "Please select a registered student";
-                flag = false;
-            }
-
-            // Course Validation
-            if (course === "") {
-                err2.innerHTML =
-                    "Please select a course";
-                flag = false;
-            }
-
-            // Date Validation
-            if (date === "") {
-                err3.innerHTML =
-                    "Please select enrollment date";
-                flag = false;
-            }
-            else if (date > today) {
-                err3.innerHTML =
-                    "Future date is not allowed";
-                flag = false;
-            }
-
-            // Find Registered Student
-            const student = students.find(
-                function(item) {
-                    return item.email === email;
-                }
-            );
-
-            if (email !== "" && !student) {
-                err1.innerHTML =
-                    "Registered student not found";
-                flag = false;
-            }
-
-            // Read Saved Enrollments
-            const enrollments = JSON.parse(
-                localStorage.getItem("spEnrollments") || "[]"
-            );
-
-            // Duplicate Enrollment Check
-            const existing = enrollments.find(
-                function(item) {
-                    return item.email === email &&
-                           item.course === course;
-                }
-            );
-
-            if (existing) {
-                err2.innerHTML =
-                    "Already enrolled in this course";
-                flag = false;
-            }
-
-            // Final Save
-            if (flag === true) {
-
-                const enrollment = {
-                    id: Date.now(),
-                    studentId: student.id,
-                    email: student.email,
-                    course: course,
-                    date: date,
-                    status: "Enrolled"
-                };
-
-                enrollments.push(enrollment);
-
-                localStorage.setItem(
-                    "spEnrollments",
-                    JSON.stringify(enrollments)
-                );
-
-                msg.innerHTML =
-                    "Enrollment Successful!";
-
-                msg.style.color = "green";
-
-                enrollmentForm.reset();
-                enrollDate.value = today;
-
-            }
-            else {
-
-                msg.innerHTML =
-                    "Enrollment Unsuccessful!";
-
-                msg.style.color = "red";
-            }
-
+    // Change password form
+    const changeForm = createSmallForm("Change Password", [
+        { id: "currentPassword", label: "Current Password", type: "password" },
+        { id: "newPassword", label: "New Password", type: "password", placeholder: "Minimum 8 characters" },
+        { id: "newConfirm", label: "Confirm New Password", type: "password" }
+    ], "Update Password", function (v) {
+        const students = getData("lmpStudents", []);
+        const me = students.find(function (s) { return s.email === student.email; });
+        if (!me) return { ok: false, text: "Account not found." };
+        if (v.currentPassword === "") return { ok: false, text: "Current password is required." };
+        if (me.password !== v.currentPassword) return { ok: false, text: "Current password is incorrect." };
+        const pErr = passwordError(v.newPassword);
+        if (pErr) return { ok: false, text: pErr };
+        if (v.newPassword !== v.newConfirm) return { ok: false, text: "Passwords do not match." };
+        if (v.newPassword === me.password) {
+            return { ok: false, text: "New password must be different from the current one." };
         }
-    );
+        me.password = v.newPassword;
+        saveData("lmpStudents", students);
+        return { ok: true, text: "Password updated successfully." };
+    });
+    changeForm.hidden = true;
 
-    // Reset Error Messages
-    enrollmentForm.addEventListener(
-        "reset",
-        function() {
+    const changeBtn = document.createElement("button");
+    changeBtn.type = "button";
+    changeBtn.textContent = "Change Password";
+    changeBtn.style.marginRight = "8px";
+    changeBtn.addEventListener("click", function () {
+        changeForm.hidden = !changeForm.hidden;
+    });
 
-            document.getElementById("enrollErr1")
-                .innerHTML = "";
+    const logoutBtn = document.createElement("button");
+    logoutBtn.type = "button";
+    logoutBtn.textContent = "Logout";
+    logoutBtn.addEventListener("click", studentLogout);
 
-            document.getElementById("enrollErr2")
-                .innerHTML = "";
+    const btnWrap = document.createElement("p");
+    btnWrap.appendChild(changeBtn);
+    btnWrap.appendChild(logoutBtn);
 
-            document.getElementById("enrollErr3")
-                .innerHTML = "";
-
-            document.getElementById("enrollMsg")
-                .innerHTML = "";
-        }
-    );
-
+    card.appendChild(btnWrap);
+    card.appendChild(changeForm);
 }
-
-/* ===== CLASS-8: ENROLLMENT END ===== */
-/* ===== CLASS-9: MY COURSES START (ADD) ===== */
-
-const courseStudent =
-    document.getElementById("courseStudent");
-
-if (courseStudent) {
-
-    const students = JSON.parse(
-        localStorage.getItem("spStudents") || "[]"
-    );
-
-    // Registered Students Dropdown
-    students.forEach(function(student) {
-
-        const option = document.createElement("option");
-
-        option.value = student.id;
-
-        option.textContent =
-            student.fullname + " (" + student.email + ")";
-
-        courseStudent.appendChild(option);
-    });
-
-    // Student Selection
-    courseStudent.addEventListener("change", function() {
-
-        const studentId = courseStudent.value;
-
-        const tableBody =
-            document.getElementById("myCoursesBody");
-
-        const msg =
-            document.getElementById("courseMsg");
-
-        tableBody.innerHTML = "";
-        msg.innerHTML = "";
-
-        if (studentId === "") {
-            msg.innerHTML = "Please select a student";
-            return;
-        }
-
-        // Read Enrollment Data
-        const enrollments = JSON.parse(
-            localStorage.getItem("spEnrollments") || "[]"
-        );
-
-        // Find Selected Student's Courses
-        const myCourses = enrollments.filter(
-            function(item) {
-                return String(item.studentId) === studentId;
-            }
-        );
-
-        // Empty Message
-        if (myCourses.length === 0) {
-            msg.innerHTML = "No enrolled courses found";
-            return;
-        }
-
-        // Display Courses
-        myCourses.forEach(function(course, index) {
-
-            const row = document.createElement("tr");
-
-            [
-                index + 1,
-                course.course,
-                course.date,
-                course.status
-            ].forEach(function(value) {
-
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-
-            });
-
-            tableBody.appendChild(row);
-
-        });
-
-        msg.innerHTML =
-            "Total Enrolled Courses: " + myCourses.length;
-
-    });
-
-}
-
-/* ===== CLASS-9: MY COURSES END ===== */
-
-
-/* ===== CLASS-10: ACTIVITY QUIZ START (ADD) ===== */
-
-const quizStudent =
-    document.getElementById("quizStudent");
-
-if (quizStudent) {
-
-    const quizCourse =
-        document.getElementById("quizCourse");
-
-    const quizForm =
-        document.getElementById("quizForm");
-
-    const quizQuestions =
-        document.getElementById("quizQuestions");
-
-    const submitQuizBtn =
-        document.getElementById("submitQuizBtn");
-
-    const quizMsg =
-        document.getElementById("quizMsg");
-
-    // Course-wise MCQ Questions
-    const quizData = {
-
-        "Web Development": [
-            {
-                question: "HTML stands for?",
-                options: [
-                    "Hyper Text Markup Language",
-                    "High Text Machine Language",
-                    "Hyper Tool Markup Language"
-                ],
-                answer: 0
-            },
-            {
-                question: "Which language is used for styling?",
-                options: ["HTML", "CSS", "SQL"],
-                answer: 1
-            },
-            {
-                question: "JavaScript is used for?",
-                options: [
-                    "Page Interaction",
-                    "Database Server Only",
-                    "Image Editing Only"
-                ],
-                answer: 0
-            }
-        ],
-
-        "Graphic Design": [
-            {
-                question: "RGB is mainly used for?",
-                options: ["Screen", "Printing", "Audio"],
-                answer: 0
-            },
-            {
-                question: "Which is an image file format?",
-                options: ["MP3", "PNG", "DOCX"],
-                answer: 1
-            },
-            {
-                question: "Which software is used for design?",
-                options: [
-                    "Photoshop",
-                    "MySQL",
-                    "PostgreSQL"
-                ],
-                answer: 0
-            }
-        ],
-
-        "Digital Marketing": [
-            {
-                question: "SEO stands for?",
-                options: [
-                    "Search Engine Optimization",
-                    "Social Email Operation",
-                    "Search Email Output"
-                ],
-                answer: 0
-            },
-            {
-                question: "Which is a social media platform?",
-                options: ["Facebook", "Excel", "Notepad"],
-                answer: 0
-            },
-            {
-                question: "Email Marketing uses?",
-                options: [
-                    "Email",
-                    "Printer",
-                    "Scanner"
-                ],
-                answer: 0
-            }
-        ]
-    };
-
-    // Read Registered Students
-    const students = JSON.parse(
-        localStorage.getItem("spStudents") || "[]"
-    );
-
-    students.forEach(function(student) {
-
-        const option = document.createElement("option");
-
-        option.value = student.id;
-
-        option.textContent =
-            student.fullname + " (" + student.email + ")";
-
-        quizStudent.appendChild(option);
-    });
-
-    // Student Selection
-    quizStudent.addEventListener("change", function() {
-
-        const studentId = quizStudent.value;
-
-        quizCourse.innerHTML =
-            '<option value="">Select Course</option>';
-
-        quizQuestions.innerHTML = "";
-        quizMsg.innerHTML = "";
-        submitQuizBtn.disabled = true;
-
-        if (studentId === "") {
-            return;
-        }
-
-        const enrollments = JSON.parse(
-            localStorage.getItem("spEnrollments") || "[]"
-        );
-
-        const myCourses = enrollments.filter(
-            function(item) {
-                return String(item.studentId) === studentId &&
-                       item.status === "Enrolled";
-            }
-        );
-
-        myCourses.forEach(function(item) {
-
-            if (quizData[item.course]) {
-
-                const option =
-                    document.createElement("option");
-
-                option.value = item.course;
-                option.textContent = item.course;
-
-                quizCourse.appendChild(option);
-            }
-        });
-
-        if (quizCourse.options.length === 1) {
-            quizMsg.innerHTML =
-                "No enrolled courses found";
-            quizMsg.style.color = "red";
-        }
-    });
-
-    // Course Selection
-    quizCourse.addEventListener("change", function() {
-
-        const course = quizCourse.value;
-
-        quizQuestions.innerHTML = "";
-        quizMsg.innerHTML = "";
-        submitQuizBtn.disabled = true;
-
-        if (course === "") {
-            return;
-        }
-
-        const questions = quizData[course];
-
-        if (!questions) {
-            return;
-        }
-
-        questions.forEach(function(item, index) {
-
-            const box = document.createElement("div");
-            box.className = "quiz-question";
-
-            const heading = document.createElement("h3");
-            heading.textContent =
-                (index + 1) + ". " + item.question;
-
-            box.appendChild(heading);
-
-            item.options.forEach(function(option, i) {
-
-                const label =
-                    document.createElement("label");
-
-                const radio =
-                    document.createElement("input");
-
-                radio.type = "radio";
-                radio.name = "question" + index;
-                radio.value = i;
-
-                label.appendChild(radio);
-                label.appendChild(
-                    document.createTextNode(option)
-                );
-
-                box.appendChild(label);
-            });
-
-            quizQuestions.appendChild(box);
-        });
-
-        submitQuizBtn.disabled = false;
-    });
-
-    // Quiz Submit
-    quizForm.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const studentId = quizStudent.value;
-        const course = quizCourse.value;
-
-        const err1 =
-            document.getElementById("quizErr1");
-
-        const err2 =
-            document.getElementById("quizErr2");
-
-        const err3 =
-            document.getElementById("quizErr3");
-
-        err1.innerHTML = "";
-        err2.innerHTML = "";
-        err3.innerHTML = "";
-        quizMsg.innerHTML = "";
-
-        let flag = true;
-
-        if (studentId === "") {
-            err1.innerHTML = "Please select student";
-            flag = false;
-        }
-
-        if (course === "") {
-            err2.innerHTML = "Please select course";
-            flag = false;
-        }
-
-        // Recheck Enrollment Before Saving
-        const enrollments = JSON.parse(
-            localStorage.getItem("spEnrollments") || "[]"
-        );
-
-        const enrolled = enrollments.find(
-            function(item) {
-                return String(item.studentId) === studentId &&
-                       item.course === course &&
-                       item.status === "Enrolled";
-            }
-        );
-
-        if (!enrolled) {
-            err2.innerHTML = "Course enrollment required";
-            flag = false;
-        }
-
-        const questions = quizData[course];
-
-        if (!questions) {
-            flag = false;
-        }
-
-        if (flag === false) {
-            return;
-        }
-
-        let score = 0;
-        const answers = [];
-
-        questions.forEach(function(item, index) {
-
-            const selected = document.querySelector(
-                'input[name="question' + index + '"]:checked'
-            );
-
-            if (!selected) {
-                flag = false;
-            }
-            else {
-
-                const answer = Number(selected.value);
-                answers.push(answer);
-
-                if (answer === item.answer) {
-                    score++;
-                }
-            }
-        });
-
-        if (flag === false) {
-            err3.innerHTML =
-                "Please answer all questions";
-            return;
-        }
-
-        // Read Previous Quiz Results
-        const results = JSON.parse(
-            localStorage.getItem("spQuizResults") || "[]"
-        );
-
-        // Save Quiz Result
-        const result = {
-            id: Date.now(),
-            studentId: enrolled.studentId,
-            email: enrolled.email,
-            course: course,
-            answers: answers,
-            score: score,
-            total: questions.length,
-            date: new Date().toISOString().slice(0, 10)
-        };
-
-        results.push(result);
-
-        localStorage.setItem(
-            "spQuizResults",
-            JSON.stringify(results)
-        );
-
-        quizMsg.innerHTML =
-            "Quiz Submitted Successfully!";
-
-        quizMsg.style.color = "green";
-
-        submitQuizBtn.disabled = true;
-
-        // Class-11 will display saved results.
-    });
-
-    // Reset Messages
-    quizForm.addEventListener("reset", function() {
-
-        document.getElementById("quizErr3")
-            .innerHTML = "";
-
-        quizMsg.innerHTML = "";
-    });
-
-}
-
-/* ===== CLASS-10: ACTIVITY QUIZ END ===== */
-/* ===== CLASS-11: QUIZ RESULT START (ADD) ===== */
-
-const resultStudent =
-    document.getElementById("resultStudent");
-
-if (resultStudent) {
-
-    const students = JSON.parse(
-        localStorage.getItem("spStudents") || "[]"
-    );
-
-    // Student Dropdown
-    students.forEach(function(student) {
-
-        const option = document.createElement("option");
-
-        option.value = student.id;
-        option.textContent =
-            student.fullname + " (" + student.email + ")";
-
-        resultStudent.appendChild(option);
-    });
-
-    // Student Selection
-    resultStudent.addEventListener("change", function() {
-
-        const studentId = resultStudent.value;
-
-        const tableBody =
-            document.getElementById("quizResultBody");
-
-        const msg =
-            document.getElementById("resultMsg");
-
-        tableBody.innerHTML = "";
-        msg.innerHTML = "";
-
-        if (studentId === "") {
-            msg.innerHTML = "Please select a student";
-            return;
-        }
-
-        // Read Saved Quiz Results
-        const results = JSON.parse(
-            localStorage.getItem("spQuizResults") || "[]"
-        );
-
-        // Filter Student Results
-        const myResults = results.filter(
-            function(item) {
-                return String(item.studentId) === studentId;
-            }
-        );
-
-        if (myResults.length === 0) {
-            msg.innerHTML = "No quiz results found";
-            return;
-        }
-
-        // Display Results
-        myResults.forEach(function(item, index) {
-
-            const percentage =
-                Math.round((item.score / item.total) * 100);
-
-            const status =
-                percentage >= 50 ? "Pass" : "Fail";
-
-            const row = document.createElement("tr");
-
-            const values = [
-                index + 1,
-                item.course,
-                item.score + " / " + item.total,
-                percentage + "%",
-                status,
-                item.date
-            ];
-
-            values.forEach(function(value) {
-
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-
-            tableBody.appendChild(row);
-        });
-
-        msg.innerHTML =
-            "Total Quiz Attempts: " + myResults.length;
-
-    });
-
-}
-
-/* ===== CLASS-11: DASHBOARD SUMMARY START (ADD) ===== */
-
-const dashStudent =
-    document.getElementById("dashStudent");
-
-if (dashStudent) {
-
-    const students = JSON.parse(
-        localStorage.getItem("spStudents") || "[]"
-    );
-
-    students.forEach(function(student) {
-
-        const option = document.createElement("option");
-
-        option.value = student.id;
-        option.textContent =
-            student.fullname + " (" + student.email + ")";
-
-        dashStudent.appendChild(option);
-    });
-
-    dashStudent.addEventListener("change", function() {
-
-        const studentId = dashStudent.value;
-
-        const enrollments = JSON.parse(
-            localStorage.getItem("spEnrollments") || "[]"
-        );
-
-        const results = JSON.parse(
-            localStorage.getItem("spQuizResults") || "[]"
-        );
-
-        // Student Courses
-        const myCourses = enrollments.filter(
-            function(item) {
-                return String(item.studentId) === studentId &&
-                       item.status === "Enrolled";
-            }
-        );
-
-        // Student Quiz Results
-        const myResults = results.filter(
-            function(item) {
-                return String(item.studentId) === studentId;
-            }
-        );
-
-        // Total Courses
-        document.getElementById("totalCourses")
-            .innerHTML = studentId ? myCourses.length : 0;
-
-        // Total Quiz Attempts
-        document.getElementById("totalQuiz")
-            .innerHTML = studentId ? myResults.length : 0;
-
-        // Average Percentage
-        let totalPercentage = 0;
-
-        myResults.forEach(function(item) {
-
-            if (item.total > 0) {
-                totalPercentage +=
-                    (item.score / item.total) * 100;
-            }
-        });
-
-        let average = 0;
-
-        if (myResults.length > 0) {
-            average = Math.round(
-                totalPercentage / myResults.length
-            );
-        }
-
-        document.getElementById("averageScore")
-            .innerHTML = average + "%";
-
-    });
-
-}
-
-/* ===== CLASS-11: DASHBOARD SUMMARY END ===== */
