@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Students - IIST LMP</title>
+    <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+    <header>
+        <h1>IIST Learning Management Mini Portal</h1>
+        <p>Teacher Panel - Student Information</p>
+    </header>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="teacher-dashboard.html">Dashboard</a> |
+        <a href="teacher-students.html">Students</a> |
+        <a href="attendance.html">Attendance</a> |
+        <a href="exams.html">Exams</a> |
+        <a href="results.html">Results</a> |
+        <a href="teacher-quiz.html">Quiz</a> |
+        <a href="assignments.html">Assignments</a>
+    </nav>
+
+    <main class="students-page">
+        <h2>My Students</h2>
+        <p>Students who registered and enrolled in your courses from the Student panel.</p>
+        <div class="student-filters">
+            <div>
+                <label for="studentCourse">Course</label>
+                <select id="studentCourse" name="course">
+                    <option value="">All My Courses</option>
+                </select>
+            </div>
+            <div>
+                <label for="studentSearch">Search</label>
+                <input type="text" id="studentSearch" name="search" placeholder="Name, email or mobile">
+            </div>
+        </div>
+        <div class="student-table-wrap">
+            <table class="student-table"></table>
+        </div>
+        <p class="student-note"></p>
+        <section id="studentDetail" class="student-detail" hidden></section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 IIST Polytechnic Institute.</p>
+    </footer>
+    <script src="teachers.js"></script>
+</body>
+</html>
