@@ -1,96 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Attendence- IIST LMP</title>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-    <body>
-        <header>
-            <h2>IIST Learning Manangement Portal</h2>
-            <p>Teacher Panel- Attendence Management</p>
-        </header>
-        <!-- ===== CLASS-15: TEACHER NAV START ===== -->
-        <nav>
-            <a href="index.html">Home</a> |
-            <a href="teacher-dashboard.html">Dashboard</a> |
-            <a href="attendance.html">Attendance</a> |
-            <a href="exams.html">Exams</a> |
-            <a href="results.html">Results</a> |
-            <a href="assignments.html">Assignments</a>
-        </nav>
-        <!-- ===== CLASS-15: TEACHER NAV END ===== -->
-        <main class="attendance-page">
-            <h2>Daily Student Attendance</h2>
-            <p>Select course and date, then mark each student.</p>
-            <form id="attendanceForm">
-                <div class="attendance-fields">
-                    <div>
-                        <label for="attendanceCourse">Course</label>
-                        <select id="attendanceCourse" name="course" required>
-                            <option value>Select Course</option>
-                            <option value="wd-l3">Web Development - L3</option>
-                            <option value="dm-l3">Digital Marketing -
-                                L3</option>
-                            <option value="gd-l3">Graphic Design - L3</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="attendanceDate">Date</label>
-                        <input type="date" id="attendanceDate"
-                            name="date" required>
-                    </div>
-                </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - IIST LMP</title>
+    <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+    <header>
+        <h1>IIST Learning Management Mini Portal</h1>
+        <p>Teacher Panel - Attendance Management</p>
+    </header>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="teacher-dashboard.html">Dashboard</a> |
+        <a href="teacher-students.html">Students</a> |
+        <a href="attendance.html">Attendance</a> |
+        <a href="exams.html">Exams</a> |
+        <a href="results.html">Results</a> |
+        <a href="teacher-quiz.html">Quiz</a> |
+        <a href="assignments.html">Assignments</a>
+    </nav>
 
-                <!-- ===== CLASS-15: ATTENDANCE TABLE START ===== -->
-                <div class="attendance-table-wrap">
-                    <table class="attendance-table">
-                        <thead>
-                            <tr>
-                                <th>SL</th><th>Student Name</th>
-                                <th>Present</th><th>Absent</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td><td>Fariha Mahjabin Roza</td>
-                                <td><input type="radio" name="student1"
-                                        value="present" required></td>
-                                <td><input type="radio" name="student1"
-                                        value="absent"></td>
-                            </tr>
-                            <tr>
-                                <td>2</td><td>Humaira Kabir Era</td>
-                                <td><input type="radio" name="student2"
-                                        value="present" required></td>
-                                <td><input type="radio" name="student2"
-                                        value="absent"></td>
-                            </tr>
-                            <tr>
-                                <td>3</td><td>Salma Akter</td>
-                                <td><input type="radio" name="student3"
-                                        value="present" required></td>
-                                <td><input type="radio" name="student3"
-                                        value="absent"></td>
-                            </tr>
-                        </tbody>
-                    </table>
+    <main class="attendance-page">
+        <h2>Daily Student Attendance</h2>
+        <p>Select course and date, then mark each student.</p>
+        <form id="attendanceForm">
+            <div class="attendance-fields">
+                <div>
+                    <label for="attendanceCourse">Course</label>
+                    <select id="attendanceCourse" name="course" required>
+                        <option value="">Select Course</option>
+                    </select>
                 </div>
-                <!-- ===== CLASS-15: ATTENDANCE TABLE END ===== -->
-                <p class="attendance-note">
-                    Sample students only. Attendance is not saved yet.
-                </p>
-                <button type="button">Save Attendance (Later)</button>
-            </form>
-        </main>
-        <!-- ===== CLASS-15: ATTENDANCE FORM END ===== -->
+                <div>
+                    <label for="attendanceDate">Date</label>
+                    <input type="date" id="attendanceDate" name="date" required>
+                </div>
+            </div>
 
-        <!-- ===== CLASS-15: FOOTER START ===== -->
-        <footer>
-            <p>&copy; 2026 IIST Polytechnic Institute.</p>
-        </footer>
-        <!-- ===== CLASS-15: FOOTER END ===== -->
-        <script src="app.js"></script>
-    </body>
+            <div class="attendance-table-wrap">
+                <table class="attendance-table"></table>
+            </div>
+            <p class="attendance-note">Select a course to see its students.</p>
+            <button type="button">Save Attendance</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 IIST Polytechnic Institute.</p>
+    </footer>
+    <script src="teachers.js"></script>
+</body>
 </html>

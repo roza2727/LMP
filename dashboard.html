@@ -83,6 +83,49 @@
 
 <!-- ===== CLASS-11: DASHBOARD SUMMARY END ===== -->
 
+<!-- ===== CLASS-13: ACCOUNT OPTIONS START (ADD) ===== -->
+<div class="dashboard-account">
+
+    <button type="button" class="btn" id="dashChangeBtn">
+        Change Password
+    </button>
+
+    <button type="button" class="btn logout-btn" id="logoutBtn">
+        Logout
+    </button>
+
+    <form id="dashPasswordForm" class="form" novalidate hidden>
+
+        <h2>Update Password</h2>
+
+        <label for="dashOld">Current Password</label>
+        <input type="password" id="dashOld" name="dashOld"
+               autocomplete="current-password">
+        <p id="dashErr1" class="error"></p>
+
+        <label for="dashNew">New Password</label>
+        <input type="password" id="dashNew" name="dashNew"
+               autocomplete="new-password">
+        <p id="dashErr2" class="error"></p>
+
+        <label for="dashConfirm">Confirm New Password</label>
+        <input type="password" id="dashConfirm" name="dashConfirm"
+               autocomplete="new-password">
+        <p id="dashErr3" class="error"></p>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn submit">Update Password</button>
+            <button type="button" class="btn reset"
+                    id="dashCancelBtn">Cancel</button>
+        </div>
+
+        <p id="dashPassMsg"></p>
+
+    </form>
+
+</div>
+<!-- ===== CLASS-13: ACCOUNT OPTIONS END ===== -->
+
 </main>
 <!-- ===== CLASS-5: DASHBOARD END ===== -->
 
